@@ -2,7 +2,7 @@ name: MysterriaLobby
 version: '${version}'
 description: '${description}'
 main: net.mysterria.lobby.MysterriaLobby
-api-version: '1.21'
+api-version: '26.4'
 author: ikeepcalm
 website: https://mysterria.net
 
