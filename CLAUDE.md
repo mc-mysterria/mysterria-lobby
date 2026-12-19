@@ -117,4 +117,4 @@ To add a new GUI: create `plugins/MysterriaLobby/guis/my_gui.yml` and open it wi
 
 ## CI/CD
 
-GitHub Actions (`.github/workflows/deploy.yml`) runs `./gradlew clean build` and deploys via Pelican panel API. Deployment targets are read from an external `minecraft-deployment-config` repo. Discord webhook notifies on success/failure. Commits with `[skip ci]` bypass the pipeline.
+GitHub Actions (`.github/workflows/release.yml`) builds every push to `main` and publishes it as a `build-<n>` release. `mysterria-jars` then puts that jar into the lobby's `/plugins/update`, and the next restart loads it. Commits with `[skip ci]` bypass the pipeline.
