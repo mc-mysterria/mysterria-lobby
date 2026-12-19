@@ -3,11 +3,13 @@ package net.mysterria.lobby.gui;
 import dev.triumphteam.gui.builder.item.PaperItemBuilder;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Data;
 import net.kyori.adventure.text.Component;
 import net.mysterria.lobby.MysterriaLobby;
 import net.mysterria.lobby.domain.actions.ActionExecutor;
 import net.mysterria.lobby.util.SkullUtil;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -94,7 +96,7 @@ public class GuiManager {
         Gui gui = Gui.gui().title(title).rows(rows).disableAllInteractions().create();
 
         for (ItemDefinition itemDef : def.getItems()) {
-            gui.setItem(itemDef.slot, buildGuiItem(player, itemDef, def, menuId));
+            gui.setItem(itemDef.slots, buildGuiItem(player, itemDef, def, menuId));
         }
 
         if (def.isFillEnabled()) {
@@ -122,9 +124,11 @@ public class GuiManager {
 
         PaperItemBuilder builder = PaperItemBuilder.from(item).name(displayName).lore(lore);
         if (itemDef.customModelData > 0) builder.model(itemDef.customModelData);
+        ItemStack built = builder.build();
+        if (!itemDef.itemModel.isEmpty()) built.editMeta(meta -> meta.setItemModel(NamespacedKey.fromString(itemDef.itemModel)));
 
         List<String> actions = itemDef.actions;
-        return new GuiItem(builder.build(), event -> {
+        return new GuiItem(built, event -> {
             event.setCancelled(true);
             if (actions == null || actions.isEmpty()) return;
             // Push current menu to history if any action opens another GUI
@@ -241,12 +245,14 @@ public class GuiManager {
             try { mat = Material.valueOf(s.getString("material", "STONE")); }
             catch (Exception e) { mat = Material.STONE; }
             String texture = s.getString("texture_url", "");
+            List<Integer> slots = s.isList("slots") ? s.getIntegerList("slots") : List.of(s.getInt("slot", 0));
             items.add(new ItemDefinition(
                     itemId,
-                    s.getInt("slot", 0),
+                    slots,
                     mat,
                     s.getInt("amount", 1),
                     s.getInt("custom_model_data", 0),
+                    s.getString("item_model", ""),
                     texture != null ? texture : "",
                     s.getStringList("actions")
             ));
@@ -254,6 +260,15 @@ public class GuiManager {
         return items;
     }
 
-    private record ItemDefinition(String id, int slot, Material material, int amount,
-                                   int customModelData, String textureUrl, List<String> actions) {}
+    @Data
+    private static class ItemDefinition {
+        private final String id;
+        private final List<Integer> slots;
+        private final Material material;
+        private final int amount;
+        private final int customModelData;
+        private final String itemModel;
+        private final String textureUrl;
+        private final List<String> actions;
+    }
 }

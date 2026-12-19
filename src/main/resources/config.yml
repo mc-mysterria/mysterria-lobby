@@ -317,6 +317,10 @@ announcements:
 # Double jump — players can jump again mid-air
 double_jump:
   enabled: false
-  strength: 1.0          # vertical launch power (1.0 = normal jump height)
-  cooldown: 3.0          # seconds before the double jump recharges
-  sound: ENTITY_FIREWORK_ROCKET_LAUNCH
+  forward: 1.2
+  vertical: 0.8
+  cooldown: 2.5
+  launch_sound: minecraft:entity.breeze.wind_burst
+  ready_sound: minecraft:block.amethyst_block.chime
+  hint:
+    en: "<#8B52B8>❖</#8B52B8> <#D4C0F0>The fog is light here. Press <#7EC8E3><key:key.jump></#7EC8E3> twice to leap where you look.</#D4C0F0>"

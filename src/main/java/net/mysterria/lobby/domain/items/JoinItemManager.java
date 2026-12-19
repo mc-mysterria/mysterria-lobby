@@ -40,6 +40,7 @@ public class JoinItemManager {
             ItemBuilder builder = new ItemBuilder(material, amount)
                     .localizedDisplayName(player, displayNamePath)
                     .localizedLore(player, lorePath)
+                    .itemModel(itemSection.getString("item_model"))
                     .unbreakable(true);
             
             if (customModelData > 0) {

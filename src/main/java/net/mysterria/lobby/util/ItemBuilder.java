@@ -5,6 +5,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -74,6 +75,11 @@ public class ItemBuilder {
 
     public ItemBuilder customModelData(int data) {
         meta.setCustomModelData(data);
+        return this;
+    }
+
+    public ItemBuilder itemModel(String key) {
+        if (key != null && !key.isEmpty()) meta.setItemModel(NamespacedKey.fromString(key));
         return this;
     }
 

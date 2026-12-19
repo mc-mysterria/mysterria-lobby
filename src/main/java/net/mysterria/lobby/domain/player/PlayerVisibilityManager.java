@@ -125,11 +125,13 @@ public class PlayerVisibilityManager {
             item = new ItemBuilder(Material.LIME_DYE)
                     .localizedDisplayName(player, "player_hider.toggle_item.shown.name")
                     .localizedLore(player, "player_hider.toggle_item.shown.lore")
+                    .itemModel(plugin.getConfig().getString("player_hider.toggle_item.shown.item_model"))
                     .build();
         } else {
             item = new ItemBuilder(Material.GRAY_DYE)
                     .localizedDisplayName(player, "player_hider.toggle_item.hidden.name")
                     .localizedLore(player, "player_hider.toggle_item.hidden.lore")
+                    .itemModel(plugin.getConfig().getString("player_hider.toggle_item.hidden.item_model"))
                     .build();
         }
         

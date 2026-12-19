@@ -75,6 +75,7 @@ public final class MysterriaLobby extends JavaPlugin {
         if (actionBarManager != null) actionBarManager.stop();
         if (announcementManager != null) announcementManager.stop();
         if (bossBarManager != null) bossBarManager.stop();
+        if (doubleJumpManager != null) doubleJumpManager.stop();
         getLogger().info("MysterriaLobby has been disabled!");
     }
 

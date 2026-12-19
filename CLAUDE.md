@@ -78,8 +78,17 @@ items:
     actions:
       - "[MENU] other_gui"
     custom_model_data: 0
+    item_model: ""    # e.g. lobby:gui/back; wallet:invisible_botton for buttons painted into the background
     texture_url: ""   # for PLAYER_HEAD custom skins
 ```
+
+`slots: [0, 1, 2, 9, 10, 11, 18, 19, 20]` instead of `slot` puts the same item in every listed slot (one big
+picture button). A textured menu sets `fill.enabled: false` and a title of `<white><shift:N><glyph:id></white>`:
+Nexo swaps the glyph tag for the background art. The lobby's art, icons and glyphs come from `tools/gui/lobby.py`,
+which writes into mysterria-resources (`pack/assets/lobby`, `glyphs/lobby.yml`).
+
+Join items (`join.items.<id>.item_model`) and the player hider (`player_hider.toggle_item.shown|hidden.item_model`)
+take an item model too.
 
 `GuiManager` tracks a per-player menu history stack. The `[BACK]` action pops the stack and reopens the previous menu (or closes if empty).
 
@@ -95,7 +104,7 @@ All features in `feature/` are independently enabled via config (`bossbar.enable
 - **BossBarManager** — per-player `BossBar` instances (localized text per player)
 - **ActionBarManager** — rotating action bar messages with `{online}/{max}/{player}` placeholders
 - **AnnouncementManager** — rotating chat broadcasts, interval in seconds
-- **DoubleJumpManager** + `DoubleJumpListener` — gives `allowFlight(true)` in lobby; `PlayerToggleFlightEvent` triggers the jump
+- **DoubleJumpManager** + `DoubleJumpListener` — gives `allowFlight(true)` in lobby; `PlayerToggleFlightEvent` launches the player where they look (`double_jump.forward`, `vertical`). The XP bar shows the recharge (`cooldown` seconds, re-armed only on the ground) with a `ready_sound`; `hint` is sent once per join. Floodgate (Bedrock) players are skipped
 
 ### World Protection
 `WorldProtectionManager` listens at `EventPriority.HIGH`. Each protection type is independently toggled in `world-protection.yml`. Bypass via permissions like `mysterria.lobby.bypass.damage`.

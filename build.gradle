@@ -28,6 +28,8 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.build.+")
+    compileOnly("org.projectlombok:lombok:1.18.46")
+    annotationProcessor("org.projectlombok:lombok:1.18.46")
     implementation("net.kyori:adventure-text-minimessage:5.0.0")
     implementation("dev.triumphteam:triumph-gui-paper:3.1.13")
     implementation("dev.rollczi:litecommands-bukkit:3.10.9")
