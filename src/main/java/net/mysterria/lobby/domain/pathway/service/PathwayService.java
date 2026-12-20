@@ -58,12 +58,12 @@ public class PathwayService {
     public boolean openPathway(Player player, String id) {
         Pathway pathway = pathways.get(id);
         if (pathway == null) return false;
-        open(player, screen -> buildPathway(screen, pathway));
+        open(player, screen -> buildPathway(screen, pathway), pathway.getPreviewScale() > 0 ? pathway.getPreviewScale() : previewScale);
         return true;
     }
 
     public void openGuide(Player player) {
-        open(player, this::buildGuide);
+        open(player, this::buildGuide, previewScale);
     }
 
     public void giveHuntKit(Player player) {
@@ -95,20 +95,23 @@ public class PathwayService {
         return item;
     }
 
-    private void open(Player player, WorldScreen.Page page) {
+    private void open(Player player, WorldScreen.Page page, float scale) {
         if (WorldScreen.busy(player)) return;
         WorldScreen.Style style = WorldScreen.Style.painted("lobby");
-        style.previewScale = previewScale;
+        style.previewScale = scale;
         WorldScreen.open(plugin, player, style, page, p -> { }, null);
     }
 
     private void buildPathway(WorldScreen screen, Pathway pathway) {
         WorldScreen.Style style = screen.style();
-        screen.info(CARD_X, CARD_Y, CARD_W, CARD_H, () -> List.of(
-                Component.text(pathway.getTheme()),
-                Component.empty(),
-                pathway.getHolder().isEmpty() ? Component.empty() : Component.text("Last epoch: " + pathway.getHolder()).color(style.text),
-                Component.text("Every Beyonder starts at Sequence 9. Choose your pathway on Main.").color(style.dim)));
+        List<Component> card = new ArrayList<>();
+        if (!pathway.getHolder().isEmpty()) {
+            card.add(Component.text("Last epoch:").color(style.dim));
+            card.add(Component.text(pathway.getHolder()));
+            card.add(Component.empty());
+        }
+        card.add(Component.text(pathway.getTheme()));
+        screen.info(CARD_X, CARD_Y, CARD_W, CARD_H, () -> card);
         screen.defaultPreview(() -> uniqueness(pathway));
         screen.label(ROW_X, TITLE_Y, Component.text(pathway.getName() + " Pathway").color(style.text).decorate(TextDecoration.BOLD));
         for (int number = 9; number >= 0; number--) {
@@ -163,7 +166,7 @@ public class PathwayService {
         return new Pathway(id, section.getString("name", id), section.getString("color", "#FFFFFF"), section.getString("theme", ""),
                 model, section.getString("characteristic-texture", ""),
                 new Vector(at.getDouble("x"), at.getDouble("y"), at.getDouble("z")), new ArrayList<>(sequences),
-                section.getString("holder", ""));
+                section.getString("holder", ""), (float) section.getDouble("preview-scale", 0));
     }
 
     private YamlConfiguration load(String name) {

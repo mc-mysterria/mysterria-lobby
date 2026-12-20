@@ -262,6 +262,7 @@ pathways:
   fortune:
     name: "Wheel of Fortune"
     holder: "__FeCo__"
+    preview-scale: 0.06
     color: "#5FD08A"
     theme: "Luck and fate. Bends the odds for allies and brings misfortune on foes."
     uniqueness-model: "circleofimagination:fortune/uniqueness"

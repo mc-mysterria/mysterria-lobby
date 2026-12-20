@@ -20,6 +20,7 @@ public class Pathway {
     private Vector artifact;
     private final List<String> sequences;
     private final String holder;
+    private final float previewScale;
 
     public String sequence(int number) {
         return sequences.get(9 - number);
