@@ -7,6 +7,8 @@ import net.mysterria.lobby.util.Text;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,6 +18,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.meta.FireworkMeta;
 
 import java.time.Duration;
+import java.util.List;
 
 public class JoinListener implements Listener {
 
@@ -29,6 +32,7 @@ public class JoinListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         event.joinMessage(broadcast("join.broadcast", player));
+        resetMovement(player);
 
         if (plugin.getConfigManager().isHealOnJoin()) {
             player.setHealth(20.0);
@@ -79,6 +83,16 @@ public class JoinListener implements Listener {
         plugin.getBossBarManager().hide(player);
         plugin.getDoubleJumpManager().onPlayerQuit(player);
         plugin.getGuiManager().clearHistory(player);
+    }
+
+    // an auth plugin's limbo can leave speeds at 0 if it is removed before restoring them
+    private void resetMovement(Player player) {
+        player.setWalkSpeed(0.2f);
+        player.setFlySpeed(0.1f);
+        for (Attribute attribute : List.of(Attribute.MOVEMENT_SPEED, Attribute.JUMP_STRENGTH, Attribute.FLYING_SPEED)) {
+            AttributeInstance instance = player.getAttribute(attribute);
+            if (instance != null) instance.setBaseValue(instance.getDefaultValue());
+        }
     }
 
     private Component broadcast(String path, Player player) {
