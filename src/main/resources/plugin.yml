@@ -13,6 +13,9 @@ permissions:
   mysterria.lobby.screens:
     description: Opens pathway and guide screens for other players
     default: op
+  mysterria.lobby.artifacts:
+    description: Moves and lists the floating Uniquenesses
+    default: op
   mysterria.lobby.huntkit:
     description: Gives the treasure hunt's Characteristic heads
     default: op

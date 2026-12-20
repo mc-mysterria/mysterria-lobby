@@ -18,6 +18,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -69,6 +71,21 @@ public class PathwayService {
             ItemStack head = SkullUtil.createCustomHead(pathway.getCharacteristicTexture());
             head.editMeta(meta -> meta.itemName(Text.of("<" + pathway.getColor() + ">" + pathway.getName() + " Characteristic")));
             player.getInventory().addItem(head).values().forEach(left -> player.getWorld().dropItem(player.getLocation(), left));
+        }
+    }
+
+    public void saveArtifact(Pathway pathway, Vector at) {
+        pathway.setArtifact(at);
+        File file = new File(plugin.getDataFolder(), "pathways.yml");
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
+        String path = "pathways." + pathway.getId() + ".artifact.";
+        config.set(path + "x", at.getX());
+        config.set(path + "y", at.getY());
+        config.set(path + "z", at.getZ());
+        try {
+            config.save(file);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
     }
 

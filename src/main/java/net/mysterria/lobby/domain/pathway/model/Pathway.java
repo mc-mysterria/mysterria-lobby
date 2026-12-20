@@ -1,5 +1,6 @@
 package net.mysterria.lobby.domain.pathway.model;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.bukkit.NamespacedKey;
 import org.bukkit.util.Vector;
@@ -7,6 +8,7 @@ import org.bukkit.util.Vector;
 import java.util.List;
 
 @Data
+@AllArgsConstructor
 public class Pathway {
 
     private final String id;
@@ -15,7 +17,7 @@ public class Pathway {
     private final String theme;
     private final NamespacedKey uniquenessModel;
     private final String characteristicTexture;
-    private final Vector artifact;
+    private Vector artifact;
     private final List<String> sequences;
 
     public String sequence(int number) {

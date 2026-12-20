@@ -2,6 +2,7 @@ package net.mysterria.lobby;
 
 import dev.rollczi.litecommands.LiteCommands;
 import dev.rollczi.litecommands.bukkit.LiteBukkitFactory;
+import net.mysterria.lobby.commands.ArtifactCommand;
 import net.mysterria.lobby.commands.LobbyCommands;
 import net.mysterria.lobby.commands.RulesCommand;
 import net.mysterria.lobby.commands.ZonesCommand;
@@ -88,7 +89,7 @@ public final class MysterriaLobby extends JavaPlugin {
 
     private void setupCommands() {
         this.liteCommands = LiteBukkitFactory.builder("mysterria-lobby", this)
-                .commands(new LobbyCommands(this), new ZonesCommand(this), rulesCommand)
+                .commands(new LobbyCommands(this), new ArtifactCommand(this), new ZonesCommand(this), rulesCommand)
                 .build();
     }
 
@@ -134,4 +135,5 @@ public final class MysterriaLobby extends JavaPlugin {
     public BossBarManager getBossBarManager() { return bossBarManager; }
     public DoubleJumpManager getDoubleJumpManager() { return doubleJumpManager; }
     public PathwayService getPathwayService() { return pathwayService; }
+    public ArtifactService getArtifactService() { return artifactService; }
 }

@@ -11,6 +11,7 @@ import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
+import org.bukkit.util.Vector;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -57,6 +58,17 @@ public class ArtifactService {
         spinner = null;
         displays.values().forEach(ItemDisplay::remove);
         displays.clear();
+    }
+
+    public void move(Pathway pathway, Location to) {
+        pathways.saveArtifact(pathway, new Vector(round(to.getX()), round(to.getY()), round(to.getZ())));
+        ItemDisplay old = displays.remove(pathway.getId());
+        if (old != null) old.remove();
+        spawn(pathway, to.getWorld());
+    }
+
+    private static double round(double value) {
+        return Math.round(value * 4) / 4.0;
     }
 
     public void onChunkLoad(Chunk chunk) {
