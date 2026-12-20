@@ -1,5 +1,5 @@
 """Build the mysterria_lobby datapack: one dialog per pathway plus the guide's dialog. Usage: make_lobby_pack.py LANG_PROPERTIES OUT_ZIP"""
-import json, math, sys, zipfile
+import json, math, os, sys, zipfile
 
 # id, display name, colour, one-line theme
 PATHWAYS = [
@@ -96,6 +96,15 @@ def place_artifacts():
     return '\n'.join(lines) + '\n'
 
 
+def hunt_kit():
+    heads = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hunt_heads.json')))
+    lines = []
+    for pid, name, colour, _ in PATHWAYS:
+        lines.append('give @s player_head[profile={properties:[{name:"textures",value:"%s"}]},item_name={text:"%s Characteristic",color:"%s"}]'
+                     % (heads[pid], name, colour))
+    return '\n'.join(lines) + '\n'
+
+
 def main(lang_path, out_zip):
     words = lang(lang_path)
     with zipfile.ZipFile(out_zip, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -112,6 +121,7 @@ def main(lang_path, out_zip):
                    f'schedule function mysterria:artifacts/spin {SPIN_TICKS}t replace\n')
         z.writestr('data/mysterria/function/load.mcfunction', f'schedule function mysterria:artifacts/spin {SPIN_TICKS}t replace\n')
         z.writestr('data/minecraft/tags/function/load.json', json.dumps({'values': ['mysterria:load']}))
+        z.writestr('data/mysterria/function/hunt/kit.mcfunction', hunt_kit())
     assert len(PATHWAYS) == 22
     print('wrote', out_zip, len(PATHWAYS) + 1, 'dialogs')
 
