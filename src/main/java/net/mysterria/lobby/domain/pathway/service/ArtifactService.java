@@ -1,14 +1,18 @@
 package net.mysterria.lobby.domain.pathway.service;
 
 import net.mysterria.lobby.MysterriaLobby;
+import net.kyori.adventure.text.Component;
 import net.mysterria.lobby.domain.pathway.model.Pathway;
+import net.mysterria.lobby.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
@@ -17,6 +21,7 @@ import org.joml.Vector3f;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ArtifactService {
@@ -24,11 +29,15 @@ public class ArtifactService {
     private final MysterriaLobby plugin;
     private final PathwayService pathways;
     private final Map<String, ItemDisplay> displays = new HashMap<>();
+    private final Map<String, TextDisplay> labels = new HashMap<>();
     private BukkitTask spinner;
     private String worldName;
     private float scale;
     private int spinTicks;
     private float angle;
+    private double labelOffset;
+    private float labelScale;
+    private List<String> labelLines;
 
     public ArtifactService(MysterriaLobby plugin, PathwayService pathways) {
         this.plugin = plugin;
@@ -43,6 +52,10 @@ public class ArtifactService {
         worldName = config.getString("artifacts.world");
         scale = (float) config.getDouble("artifacts.scale");
         spinTicks = config.getInt("artifacts.spin-ticks");
+        if (!config.contains("artifacts.label.lines")) throw new IllegalStateException("missing 'artifacts.label' in pathways.yml");
+        labelOffset = config.getDouble("artifacts.label.offset");
+        labelScale = (float) config.getDouble("artifacts.label.scale");
+        labelLines = config.getStringList("artifacts.label.lines");
         World world = Bukkit.getWorld(worldName);
         if (world != null) {
             for (Pathway pathway : pathways.getPathways().values()) {
@@ -58,12 +71,16 @@ public class ArtifactService {
         spinner = null;
         displays.values().forEach(ItemDisplay::remove);
         displays.clear();
+        labels.values().forEach(TextDisplay::remove);
+        labels.clear();
     }
 
     public void move(Pathway pathway, Location to) {
         pathways.saveArtifact(pathway, new Vector(round(to.getX()), round(to.getY()), round(to.getZ())));
         ItemDisplay old = displays.remove(pathway.getId());
         if (old != null) old.remove();
+        TextDisplay oldLabel = labels.remove(pathway.getId());
+        if (oldLabel != null) oldLabel.remove();
         spawn(pathway, to.getWorld());
     }
 
@@ -92,6 +109,31 @@ public class ArtifactService {
             display.setViewRange(4f);
             display.setTransformation(turned(angle));
         }));
+        labels.put(pathway.getId(), world.spawn(at.clone().add(0, labelOffset, 0), TextDisplay.class, label -> {
+            label.setPersistent(false);
+            label.text(label(pathway));
+            label.setBillboard(Display.Billboard.CENTER);
+            label.setAlignment(TextDisplay.TextAlignment.CENTER);
+            label.setShadowed(true);
+            label.setDefaultBackground(false);
+            label.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
+            label.setBrightness(new Display.Brightness(15, 15));
+            label.setViewRange(2f);
+            label.setTransformation(new Transformation(new Vector3f(), new Quaternionf(),
+                    new Vector3f(labelScale, labelScale, labelScale), new Quaternionf()));
+        }));
+    }
+
+    private Component label(Pathway pathway) {
+        Component text = Component.empty();
+        for (int i = 0; i < labelLines.size(); i++) {
+            if (i > 0) text = text.append(Component.newline());
+            text = text.append(Text.of(labelLines.get(i)
+                    .replace("{name}", pathway.getName())
+                    .replace("{color}", pathway.getColor())
+                    .replace("{sequence0}", pathway.sequence(0))));
+        }
+        return text;
     }
 
     private void spin() {
