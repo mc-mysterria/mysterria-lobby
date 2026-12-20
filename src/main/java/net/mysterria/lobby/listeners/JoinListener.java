@@ -1,5 +1,6 @@
 package net.mysterria.lobby.listeners;
 
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import net.mysterria.lobby.MysterriaLobby;
 import net.mysterria.lobby.util.Text;
@@ -27,6 +28,7 @@ public class JoinListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
+        event.joinMessage(broadcast("join.broadcast", player));
 
         if (plugin.getConfigManager().isHealOnJoin()) {
             player.setHealth(20.0);
@@ -67,6 +69,7 @@ public class JoinListener implements Listener {
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
+        event.quitMessage(broadcast("quit.broadcast", player));
         if (plugin.getConfigManager().isAllowFlight()) {
             player.setAllowFlight(false);
             player.setFlying(false);
@@ -76,6 +79,11 @@ public class JoinListener implements Listener {
         plugin.getBossBarManager().hide(player);
         plugin.getDoubleJumpManager().onPlayerQuit(player);
         plugin.getGuiManager().clearHistory(player);
+    }
+
+    private Component broadcast(String path, Player player) {
+        String text = plugin.getConfig().getString(path, "");
+        return text.isBlank() ? null : Text.of(text.replace("{player}", player.getName()));
     }
 
     private void showWelcomeTitle(Player player) {

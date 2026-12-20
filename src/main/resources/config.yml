@@ -31,6 +31,7 @@ player_hider:
 
 # Join screen: title and welcome message
 join:
+  broadcast: "<#8B52B8>❖</#8B52B8> <#C0A8E0>{player}</#C0A8E0> <#D4C0F0>entered the lobby</#D4C0F0>"
   title:
     enabled: true
     title: "<gradient:#C0A8E0:#7EC8E3>Welcome</gradient>"
@@ -107,3 +108,6 @@ double_jump:
   launch_sound: minecraft:entity.breeze.wind_burst
   ready_sound: minecraft:block.amethyst_block.chime
   hint: "<#8B52B8>❖</#8B52B8> <#D4C0F0>The fog is light here. Press <#7EC8E3><key:key.jump></#7EC8E3> twice to leap where you look.</#D4C0F0>"
+
+quit:
+  broadcast: "<#8B52B8>❖</#8B52B8> <#C0A8E0>{player}</#C0A8E0> <#9A93AB>left the lobby</#9A93AB>"
