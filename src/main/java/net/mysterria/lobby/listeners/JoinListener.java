@@ -18,7 +18,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.meta.FireworkMeta;
 
 import java.time.Duration;
-import java.util.List;
 
 public class JoinListener implements Listener {
 
@@ -89,10 +88,9 @@ public class JoinListener implements Listener {
     private void resetMovement(Player player) {
         player.setWalkSpeed(0.2f);
         player.setFlySpeed(0.1f);
-        for (Attribute attribute : List.of(Attribute.MOVEMENT_SPEED, Attribute.JUMP_STRENGTH, Attribute.FLYING_SPEED)) {
-            AttributeInstance instance = player.getAttribute(attribute);
-            if (instance != null) instance.setBaseValue(instance.getDefaultValue());
-        }
+        // a player's base movement speed is 0.1; Attribute#getDefaultValue gives the generic 0.7
+        AttributeInstance speed = player.getAttribute(Attribute.MOVEMENT_SPEED);
+        if (speed != null) speed.setBaseValue(0.1);
     }
 
     private Component broadcast(String path, Player player) {
