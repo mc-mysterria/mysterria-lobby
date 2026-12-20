@@ -19,6 +19,7 @@ public class Pathway {
     private final String characteristicTexture;
     private Vector artifact;
     private final List<String> sequences;
+    private final String holder;
 
     public String sequence(int number) {
         return sequences.get(9 - number);

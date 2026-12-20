@@ -4,15 +4,17 @@ artifacts:
   scale: 3.0
   spin-ticks: 40
   label:
-    offset: -2.7
+    offset: -3.0
     scale: 1.1
     lines:
       - "<#8B52B8>❖</#8B52B8> <bold><{color}>{name}</{color}></bold> <#8B52B8>❖</#8B52B8>"
       - "<#D4C0F0>Uniqueness</#D4C0F0>"
       - "<#9A93AB>Sequence 0 · {sequence0}</#9A93AB>"
+      - "<#E8C77A>Last epoch · {holder}</#E8C77A>"
 pathways:
   fool:
     name: "Fool"
+    holder: "BlueSpacebar"
     color: "#B9B2C8"
     theme: "Divination, marionettes and misdirection. A puppeteer who wins before the fight begins."
     uniqueness-model: "circleofimagination:fool/uniqueness"
@@ -31,6 +33,7 @@ pathways:
       - "Fool"
   error:
     name: "Error"
+    holder: "Toffifee_Esser"
     color: "#8FA8FF"
     theme: "Theft and deception. Steals abilities, fates and even time, then turns them on their owner."
     uniqueness-model: "circleofimagination:error/uniqueness"
@@ -49,6 +52,7 @@ pathways:
       - "Error"
   door:
     name: "Door"
+    holder: "Adiantumdjb"
     color: "#C9A2FF"
     theme: "Doors, journeys and recorded spells. The fastest traveller, copying what it witnesses."
     uniqueness-model: "circleofimagination:door/uniqueness"
@@ -67,6 +71,7 @@ pathways:
       - "Door"
   visionary:
     name: "Visionary"
+    holder: "King_ju26"
     color: "#7FD8F0"
     theme: "Minds, hypnosis and the sea of the subconscious. Controls a fight by controlling heads."
     uniqueness-model: "circleofimagination:visionary/uniqueness"
@@ -85,6 +90,7 @@ pathways:
       - "Visionary"
   sun:
     name: "Sun"
+    holder: "FringedEnder"
     color: "#FFD45A"
     theme: "Holy light, purification and blessings. The bane of the undead and the brightest support."
     uniqueness-model: "circleofimagination:sun/uniqueness"
@@ -103,6 +109,7 @@ pathways:
       - "Sun"
   tyrant:
     name: "Tyrant"
+    holder: "Pahm"
     color: "#3FA7E0"
     theme: "Storms, lightning and the sea. Raw elemental destruction."
     uniqueness-model: "circleofimagination:tyrant/uniqueness"
@@ -121,6 +128,7 @@ pathways:
       - "Tyrant"
   tower:
     name: "White Tower"
+    holder: "_A_ce"
     color: "#EDEDED"
     theme: "Ratiocination, analysis and perfect recall. Learns and imitates what it understands."
     uniqueness-model: "circleofimagination:tower/uniqueness"
@@ -139,6 +147,7 @@ pathways:
       - "White Tower"
   hanged:
     name: "Hanged Man"
+    holder: "patder"
     color: "#B0614F"
     theme: "Shadows, flesh and forbidden secrets. Corruption that wears enemies down."
     uniqueness-model: "circleofimagination:hanged/uniqueness"
@@ -157,6 +166,7 @@ pathways:
       - "Hanged Man"
   darkness:
     name: "Darkness"
+    holder: "Dazzled20"
     color: "#6B6FA8"
     theme: "Night, dreams and sleep. Hides in the dark and lays the world to rest."
     uniqueness-model: "circleofimagination:darkness/uniqueness"
@@ -175,6 +185,7 @@ pathways:
       - "Darkness"
   death:
     name: "Death"
+    holder: "Worm_Of_Goon"
     color: "#9FB59A"
     theme: "The underworld, spirits and the dead. Commands corpses and walks between worlds."
     uniqueness-model: "circleofimagination:death/uniqueness"
@@ -193,6 +204,7 @@ pathways:
       - "Death"
   giant:
     name: "Twilight Giant"
+    holder: "My_Reveng3"
     color: "#F0A050"
     theme: "Weapons, armour and the light of dawn. The warrior who does not fall."
     uniqueness-model: "circleofimagination:giant/uniqueness"
@@ -211,6 +223,7 @@ pathways:
       - "Twilight Giant"
   priest:
     name: "Priest"
+    holder: "Tls123XD"
     color: "#E0503C"
     theme: "War, fire and conspiracy. A hunter turned general who sets battlefields ablaze."
     uniqueness-model: "circleofimagination:priest/uniqueness"
@@ -229,6 +242,7 @@ pathways:
       - "Red Priest"
   demoness:
     name: "Demoness"
+    holder: "Warlizardo"
     color: "#F08FC8"
     theme: "Charm, plague and calamity. Frost and despair for anyone who stands against her."
     uniqueness-model: "circleofimagination:demoness/uniqueness"
@@ -247,6 +261,7 @@ pathways:
       - "Demoness"
   fortune:
     name: "Wheel of Fortune"
+    holder: "__FeCo__"
     color: "#5FD08A"
     theme: "Luck and fate. Bends the odds for allies and brings misfortune on foes."
     uniqueness-model: "circleofimagination:fortune/uniqueness"
@@ -265,6 +280,7 @@ pathways:
       - "Wheel of Fortune"
   hermit:
     name: "Hermit"
+    holder: "ManMan369"
     color: "#A88CE0"
     theme: "Mysticism, symbols and hidden knowledge. Spells built from what others cannot see."
     uniqueness-model: "circleofimagination:hermit/uniqueness"
@@ -283,6 +299,7 @@ pathways:
       - "Hermit"
   paragon:
     name: "Paragon"
+    holder: "Zeeko3"
     color: "#D98C4A"
     theme: "Invention and craft. Knowledge turned into devices and machines."
     uniqueness-model: "circleofimagination:paragon/uniqueness"
@@ -301,6 +318,7 @@ pathways:
       - "Paragon"
   mother:
     name: "Mother"
+    holder: "AHEAlex"
     color: "#7CC46A"
     theme: "Planting, life and harvest. Grows, heals and makes nature fight."
     uniqueness-model: "circleofimagination:mother/uniqueness"
@@ -319,6 +337,7 @@ pathways:
       - "Mother"
   moon:
     name: "Moon"
+    holder: "djt_toyruskid"
     color: "#C0283C"
     theme: "Potions, blood and the crimson moon. A hunter that thrives at night."
     uniqueness-model: "circleofimagination:moon/uniqueness"
@@ -337,6 +356,7 @@ pathways:
       - "Moon"
   abyss:
     name: "Abyss"
+    holder: "Varizial"
     color: "#A8202A"
     theme: "Desire, curses and corruption. A devil that feeds on the darkness in others."
     uniqueness-model: "circleofimagination:abyss/uniqueness"
@@ -355,6 +375,7 @@ pathways:
       - "Abyss"
   chained:
     name: "Chained"
+    holder: "Perlor"
     color: "#9A9A9A"
     theme: "Curses, transformation and restraint. Becomes the monster it keeps in chains."
     uniqueness-model: "circleofimagination:chained/uniqueness"
@@ -373,6 +394,7 @@ pathways:
       - "Chained God"
   emperor:
     name: "Black Emperor"
+    holder: "Omnic_Bosi"
     color: "#5A5A6E"
     theme: "Laws, loopholes and order. Twists the rules and bribes power itself."
     uniqueness-model: "circleofimagination:emperor/uniqueness"
@@ -391,6 +413,7 @@ pathways:
       - "Black Emperor"
   justiciar:
     name: "Justiciar"
+    holder: "FakeDapper"
     color: "#F0E6B4"
     theme: "Order, judgement and prohibition. Lays down laws enemies must obey."
     uniqueness-model: "circleofimagination:justiciar/uniqueness"

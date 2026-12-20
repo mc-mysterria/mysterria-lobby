@@ -126,9 +126,13 @@ public class ArtifactService {
 
     private Component label(Pathway pathway) {
         Component text = Component.empty();
-        for (int i = 0; i < labelLines.size(); i++) {
-            if (i > 0) text = text.append(Component.newline());
-            text = text.append(Text.of(labelLines.get(i)
+        boolean first = true;
+        for (String line : labelLines) {
+            if (line.contains("{holder}") && pathway.getHolder().isEmpty()) continue;
+            if (!first) text = text.append(Component.newline());
+            first = false;
+            text = text.append(Text.of(line
+                    .replace("{holder}", pathway.getHolder())
                     .replace("{name}", pathway.getName())
                     .replace("{color}", pathway.getColor())
                     .replace("{sequence0}", pathway.sequence(0))));

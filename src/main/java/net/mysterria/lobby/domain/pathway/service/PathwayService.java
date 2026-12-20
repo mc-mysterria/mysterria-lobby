@@ -107,6 +107,7 @@ public class PathwayService {
         screen.info(CARD_X, CARD_Y, CARD_W, CARD_H, () -> List.of(
                 Component.text(pathway.getTheme()),
                 Component.empty(),
+                pathway.getHolder().isEmpty() ? Component.empty() : Component.text("Last epoch: " + pathway.getHolder()).color(style.text),
                 Component.text("Every Beyonder starts at Sequence 9. Choose your pathway on Main.").color(style.dim)));
         screen.defaultPreview(() -> uniqueness(pathway));
         screen.label(ROW_X, TITLE_Y, Component.text(pathway.getName() + " Pathway").color(style.text).decorate(TextDecoration.BOLD));
@@ -161,7 +162,8 @@ public class PathwayService {
         if (at == null || model == null) throw new IllegalStateException("pathways.yml: " + id + " needs uniqueness-model and artifact");
         return new Pathway(id, section.getString("name", id), section.getString("color", "#FFFFFF"), section.getString("theme", ""),
                 model, section.getString("characteristic-texture", ""),
-                new Vector(at.getDouble("x"), at.getDouble("y"), at.getDouble("z")), new ArrayList<>(sequences));
+                new Vector(at.getDouble("x"), at.getDouble("y"), at.getDouble("z")), new ArrayList<>(sequences),
+                section.getString("holder", ""));
     }
 
     private YamlConfiguration load(String name) {
