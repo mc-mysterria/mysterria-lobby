@@ -1,0 +1,34 @@
+title: "Welcome to Mysterria"
+intro:
+  - "Point at a line to read it, left-click to use it."
+  - ""
+  - "Sneak or right-click to put this away."
+rows:
+  play:
+    label: "Play"
+    info:
+      - "Opens the server selector."
+      - ""
+      - "Main is the survival world of the Circle of Imagination."
+    actions:
+      - "[SERVER_SELECTOR]"
+  pathways:
+    label: "The 22 pathways"
+    info:
+      - "You can fly here."
+      - ""
+      - "The islands above hold a Beyonder of every pathway. Click one to learn about theirs."
+    actions: []
+  hunt:
+    label: "Hidden Characteristics"
+    info:
+      - "22 Characteristics are hidden around the hub."
+      - ""
+      - "Find them all to earn the title The Seeker on Main."
+    actions: []
+  rules:
+    label: "Rules and links"
+    info:
+      - "The server rules, the Discord and the website."
+    actions:
+      - "[MENU] server_info"

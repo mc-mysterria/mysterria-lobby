@@ -7,6 +7,9 @@ import net.mysterria.lobby.commands.RulesCommand;
 import net.mysterria.lobby.commands.ZonesCommand;
 import net.mysterria.lobby.config.ConfigManager;
 import net.mysterria.lobby.domain.items.JoinItemManager;
+import net.mysterria.lobby.domain.pathway.listener.ArtifactChunkListener;
+import net.mysterria.lobby.domain.pathway.service.ArtifactService;
+import net.mysterria.lobby.domain.pathway.service.PathwayService;
 import net.mysterria.lobby.domain.player.PlayerVisibilityManager;
 import net.mysterria.lobby.domain.protection.WorldProtectionManager;
 import net.mysterria.lobby.domain.spawn.SpawnManager;
@@ -17,6 +20,7 @@ import net.mysterria.lobby.feature.bossbar.BossBarManager;
 import net.mysterria.lobby.feature.doublejump.DoubleJumpManager;
 import net.mysterria.lobby.gui.GuiManager;
 import net.mysterria.lobby.listeners.*;
+import net.mysterria.lobby.util.screen.WorldScreen;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -32,6 +36,8 @@ public final class MysterriaLobby extends JavaPlugin {
     private JoinItemManager joinItemManager;
     private SpawnManager spawnManager;
     private RulesCommand rulesCommand;
+    private PathwayService pathwayService;
+    private ArtifactService artifactService;
 
     private ActionBarManager actionBarManager;
     private AnnouncementManager announcementManager;
@@ -53,6 +59,8 @@ public final class MysterriaLobby extends JavaPlugin {
         this.joinItemManager = new JoinItemManager(this);
         this.spawnManager = new SpawnManager(this);
         this.rulesCommand = new RulesCommand(this);
+        this.pathwayService = new PathwayService(this);
+        this.artifactService = new ArtifactService(this, pathwayService);
 
         this.actionBarManager = new ActionBarManager(this);
         this.announcementManager = new AnnouncementManager(this);
@@ -68,6 +76,8 @@ public final class MysterriaLobby extends JavaPlugin {
     @Override
     public void onDisable() {
         if (liteCommands != null) liteCommands.unregister();
+        WorldScreen.shutdown();
+        if (artifactService != null) artifactService.stop();
         if (teleportManager != null) teleportManager.cancelAllTeleports();
         if (actionBarManager != null) actionBarManager.stop();
         if (announcementManager != null) announcementManager.stop();
@@ -90,6 +100,7 @@ public final class MysterriaLobby extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new VoidDamageListener(this), this);
         getServer().getPluginManager().registerEvents(new JumpPadListener(), this);
         getServer().getPluginManager().registerEvents(new DoubleJumpListener(this), this);
+        getServer().getPluginManager().registerEvents(new ArtifactChunkListener(artifactService), this);
     }
 
     public void reload() {
@@ -104,6 +115,8 @@ public final class MysterriaLobby extends JavaPlugin {
         announcementManager.reload();
         bossBarManager.reload();
         doubleJumpManager.reload();
+        pathwayService.reload();
+        artifactService.reload();
     }
 
     public static MysterriaLobby getInstance() { return instance; }
@@ -120,4 +133,5 @@ public final class MysterriaLobby extends JavaPlugin {
     public AnnouncementManager getAnnouncementManager() { return announcementManager; }
     public BossBarManager getBossBarManager() { return bossBarManager; }
     public DoubleJumpManager getDoubleJumpManager() { return doubleJumpManager; }
+    public PathwayService getPathwayService() { return pathwayService; }
 }

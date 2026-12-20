@@ -1,5 +1,6 @@
 package net.mysterria.lobby.commands;
 
+import dev.rollczi.litecommands.annotations.argument.Arg;
 import dev.rollczi.litecommands.annotations.command.Command;
 import dev.rollczi.litecommands.annotations.context.Context;
 import dev.rollczi.litecommands.annotations.description.Description;
@@ -59,6 +60,29 @@ public class LobbyCommands {
         ));
     }
     
+    @Execute(name = "pathway")
+    @Permission("mysterria.lobby.screens")
+    @Description("Open a pathway's screen for a player (Citizens NPC clicks)")
+    public void pathway(@Context CommandSender sender, @Arg Player target, @Arg String pathway) {
+        if (!plugin.getPathwayService().openPathway(target, pathway)) {
+            sender.sendMessage(miniMessage.deserialize("<red>Unknown pathway: " + pathway + "</red>"));
+        }
+    }
+
+    @Execute(name = "guide")
+    @Permission("mysterria.lobby.screens")
+    @Description("Open the guide's screen for a player (Citizens NPC clicks)")
+    public void guide(@Context CommandSender sender, @Arg Player target) {
+        plugin.getPathwayService().openGuide(target);
+    }
+
+    @Execute(name = "huntkit")
+    @Permission("mysterria.lobby.huntkit")
+    @Description("Get the 22 Characteristic heads to hide with AdvancedHunt")
+    public void huntKit(@Context Player player) {
+        plugin.getPathwayService().giveHuntKit(player);
+    }
+
     @Execute(name = "info")
     @Description("Display lobby information")
     public void info(@Context CommandSender sender) {

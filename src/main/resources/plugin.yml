@@ -10,6 +10,12 @@ permissions:
   mysterria.lobby.reload:
     description: Allows reloading lobby configuration
     default: op
+  mysterria.lobby.screens:
+    description: Opens pathway and guide screens for other players
+    default: op
+  mysterria.lobby.huntkit:
+    description: Gives the treasure hunt's Characteristic heads
+    default: op
   mysterria.lobby.teleport:
     description: Allows managing teleport zones
     default: op
