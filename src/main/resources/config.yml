@@ -19,7 +19,7 @@ player_hider:
       lore:
         - "<!italic><#80FF80>✔ Players are visible</#80FF80>"
         - ""
-        - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to hide all players</#C8B273>"
+        - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to hide players</#C8B273>"
     hidden:
       item_model: lobby:hotbar/players_hidden
       tooltip_style: lobby:menu
@@ -27,7 +27,7 @@ player_hider:
       lore:
         - "<!italic><#FF8080>✘ Players are hidden</#FF8080>"
         - ""
-        - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to show all players</#C8B273>"
+        - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to show players</#C8B273>"
 
 # Join screen: title and welcome message
 join:
@@ -50,8 +50,7 @@ join:
       amount: 1
       display_name: "<!italic><#ECDFAE>Server Guide</#ECDFAE>"
       lore:
-        - "<!italic><#C8B273>Everything you need to know.</#C8B273>"
-        - "<!italic><#C8B273>Rules, commands and more.</#C8B273>"
+        - "<!italic><#C8B273>Rules and links.</#C8B273>"
         - ""
         - "<!italic><#7EC8E3>Right-click</#7EC8E3> <#C8B273>to open</#C8B273>"
       actions:
@@ -64,8 +63,7 @@ join:
       tooltip_style: lobby:menu
       display_name: "<!italic><#ECDFAE>Server Selector</#ECDFAE>"
       lore:
-        - "<!italic><#C8B273>Travel to the other game modes.</#C8B273>"
-        - "<!italic><#C8B273>Magic, BedWars, Duels and Beta.</#C8B273>"
+        - "<!italic><#C8B273>Pick a server to play.</#C8B273>"
         - ""
         - "<!italic><#7EC8E3>Right-click</#7EC8E3> <#C8B273>to choose</#C8B273>"
       actions:

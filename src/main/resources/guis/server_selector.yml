@@ -13,8 +13,8 @@ items:
     tooltip_style: lobby:bedwars
     display_name: "<!italic><#EF8A7A>Mythical BedWars</#EF8A7A>"
     lore:
-      - "<!italic><#C08A8A>A random pathway, a bed to defend.</#C08A8A>"
-      - "<!italic><#C08A8A>Break theirs before they break yours.</#C08A8A>"
+      - "<!italic><#C08A8A>Defend your bed,</#C08A8A>"
+      - "<!italic><#C08A8A>break theirs.</#C08A8A>"
       - ""
       - "<!italic><#7EC8E3>Click</#7EC8E3> <#C08A8A>to play</#C08A8A>"
     actions:
@@ -29,8 +29,8 @@ items:
     tooltip_style: lobby:duels
     display_name: "<!italic><#9CC0EF>Duels</#9CC0EF>"
     lore:
-      - "<!italic><#8A9BB8>One opponent, one verdict.</#8A9BB8>"
-      - "<!italic><#8A9BB8>Prove your skill in 1v1 combat.</#8A9BB8>"
+      - "<!italic><#8A9BB8>One on one.</#8A9BB8>"
+      - "<!italic><#8A9BB8>Prove your skill.</#8A9BB8>"
       - ""
       - "<!italic><#7EC8E3>Click</#7EC8E3> <#8A9BB8>to play</#8A9BB8>"
     actions:
@@ -45,8 +45,8 @@ items:
     tooltip_style: lobby:beta
     display_name: "<!italic><#8FE3C9>Beta</#8FE3C9>"
     lore:
-      - "<!italic><#86B8A8>The test server. New features land here first.</#86B8A8>"
-      - "<!italic><#86B8A8>Expect bugs and resets.</#86B8A8>"
+      - "<!italic><#86B8A8>New features first.</#86B8A8>"
+      - "<!italic><#86B8A8>Expect bugs.</#86B8A8>"
       - ""
       - "<!italic><#7EC8E3>Click</#7EC8E3> <#86B8A8>to travel</#86B8A8>"
     actions:
@@ -62,8 +62,8 @@ items:
     tooltip_style: lobby:magic
     display_name: "<!italic><#E0D0EC>Magic</#E0D0EC>"
     lore:
-      - "<!italic><#A896C4>The survival world of Beyonders.</#A896C4>"
-      - "<!italic><#A896C4>Choose a pathway, climb the Sequences.</#A896C4>"
+      - "<!italic><#A896C4>The world of Beyonders.</#A896C4>"
+      - "<!italic><#A896C4>Climb the Sequences.</#A896C4>"
       - ""
       - "<!italic><#7EC8E3>Click</#7EC8E3> <#A896C4>to travel</#A896C4>"
     actions:

@@ -1,4 +1,5 @@
 title: "<white><shift:-15><glyph:lobby_guide></white>"
+
 rows: 3
 
 fill:
@@ -12,13 +13,13 @@ items:
     tooltip_style: lobby:menu
     display_name: "<!italic><#ECDFAE>Server Rules</#ECDFAE>"
     lore:
-      - "<!italic><#C8B273>Read and follow our rules.</#C8B273>"
+      - "<!italic><#C8B273>Read before you play.</#C8B273>"
       - ""
       - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to read</#C8B273>"
     actions:
       - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
-      - "[COMMAND] rules"
-      - "[CLOSE]"
+      - '[COMMAND] rules'
+      - '[CLOSE]'
 
   discord:
     slots: [3, 4, 5, 12, 13, 14, 21, 22, 23]
@@ -27,14 +28,14 @@ items:
     tooltip_style: lobby:menu
     display_name: "<!italic><#ECDFAE>Discord</#ECDFAE>"
     lore:
-      - "<!italic><#C8B273>Join our community.</#C8B273>"
+      - "<!italic><#C8B273>Join the community.</#C8B273>"
       - "<!italic><#7EC8E3>discord.gg/mysterria</#7EC8E3>"
       - ""
       - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>for the link</#C8B273>"
     actions:
       - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
-      - "[MESSAGE] messages.discord_link"
-      - "[CLOSE]"
+      - '[MESSAGE] messages.discord_link'
+      - '[CLOSE]'
 
   website:
     slots: [6, 7, 8, 15, 16, 17, 24, 25, 26]
@@ -43,26 +44,26 @@ items:
     tooltip_style: lobby:menu
     display_name: "<!italic><#ECDFAE>Website</#ECDFAE>"
     lore:
-      - "<!italic><#C8B273>Our home on the web.</#C8B273>"
       - "<!italic><#7EC8E3>mysterria.net</#7EC8E3>"
       - ""
       - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>for the link</#C8B273>"
     actions:
       - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
-      - "[MESSAGE] messages.website_link"
-      - "[CLOSE]"
+      - '[MESSAGE] messages.website_link'
+      - '[CLOSE]'
 
   servers:
     # 27..62 is the player-inventory area: the menu covers it and empties it while open
     slots: [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]
-    material: NETHER_STAR
+    material: COMPASS
     item_model: wallet:invisible_botton
     tooltip_style: lobby:menu
-    display_name: "<!italic><#ECDFAE>Server Selector</#ECDFAE>"
+    display_name: "<!italic><#ECDFAE>Servers</#ECDFAE>"
     lore:
-      - "<!italic><#C8B273>Magic, BedWars, Duels and Beta.</#C8B273>"
+      - "<!italic><#C8B273>Magic, BedWars,</#C8B273>"
+      - "<!italic><#C8B273>Duels and Beta.</#C8B273>"
       - ""
-      - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to open</#C8B273>"
+      - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to choose</#C8B273>"
     actions:
       - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
-      - "[MENU] server_selector"
+      - '[MENU] server_selector'

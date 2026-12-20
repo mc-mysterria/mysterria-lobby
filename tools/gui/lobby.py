@@ -1,10 +1,11 @@
-"""The lobby's menus: a night-indigo board in an amethyst frame with gilt corners, a brass sign above it with the
-menu's name, and gilt-framed picture cards. Both menus are full windows: three 3x3 cards on the chest rows and one
-9x4 card over the player inventory, which the plugin empties while the menu is open. No exit button: Esc closes.
+"""The lobby's menus: a light grey board with a name plate (after a vanilla-style teleport menu) and dark-rimmed
+picture cards: a small scene (sky gradient over a strip of a vanilla block texture), the picture, and a light name band
+as wide as the card along its bottom edge; the big card carries its name in big type instead. Both menus are full
+windows: three 3x3 cards on the chest rows, one 9x4 card over the player inventory, which the plugin empties while
+the menu is open. Esc closes.
 
-Server Selector: BedWars / Duels / Beta, and Magic (the main server) below with CoI's Fool sigil.
-Server Guide: Rules / Discord / Website, and Servers below (opens the selector).
-Pictures are vanilla item textures and the Fool sigil at 2x, plus a 16px bed and speech bubble drawn here in the
+Server Selector: BedWars, Duels, Beta; Magic (CoI's Fool sigil) below. Server Guide: Rules, Discord, Website; Servers below.
+Pictures are vanilla item textures at 2x and the Fool sigil, plus a 16px bed and speech bubble drawn here in the
 same style -- no generated art. Tooltip styles are CoI's card frame recoloured.
 
 Writes the backgrounds, tooltip sprites and hotbar icons into mysterria-resources (MYSTERRIA_RESOURCES overrides
@@ -19,15 +20,7 @@ RESOURCES = pathlib.Path(os.environ.get('MYSTERRIA_RESOURCES', ROOT.parent / 'my
 PACK = str(RESOURCES / 'pack')
 NS = 'lobby'
 PREVIEWS = pathlib.Path(os.environ.get('TEMP', '.')) / 'lobby-gui'
-TEXT = '#f0e3b8'
-NIGHT = ramp('#04050a', '#080a14', '#10132a', '#1a1d3d', '#272a55', '#3a3d72')
 VELVET = ramp('#0b0714', '#1c1033', '#2e1a52', '#432870', '#5f3c96', '#8462bf')
-GILT = ramp('#1f1606', '#4a3610', '#7a5a18', '#b8860b', '#c8b273', '#ecdfae')
-WINE = ramp('#12040a', '#2a0a16', '#45121f', '#64192a', '#8a2a36', '#b5494a')
-STEEL = ramp('#050a14', '#0c1628', '#15253f', '#203759', '#2f4d78', '#4a6d9c')
-UMBER = ramp('#0f0905', '#21150b', '#352312', '#4a321a', '#644727', '#86623a')
-FOOL = ramp('#0c0a10', '#1d1922', '#2f2836', '#463c52', '#736480', '#cdbbdb')
-MOSS = ramp('#03100e', '#082019', '#0e3328', '#164838', '#22624a', '#3a8564')
 INK = (16, 8, 24, 255)
 
 
@@ -59,32 +52,6 @@ def outlined(im, c=INK):
                 out.putpixel((x + 1, y + 1), c)
     out.alpha_composite(im, (1, 1))
     return out
-
-
-def backdrop(w, h, rp, cx, cy, seed, spread=6.5):
-    """Dark vignette with a dithered glow behind the emblem and a few stars -- the card's sky."""
-    import random
-    rng = random.Random(seed)
-    im = Image.new('RGBA', (w, h))
-    tones = (rp[B], rp[S], rp[D], rp[O])
-    for y in range(h):
-        for x in range(w):
-            d = math.hypot((x - cx) / 1.15, y - cy) / spread
-            i, frac = min(3, int(d)), d - int(d)
-            if i < 3 and frac > .6 and (x + y) % 2:
-                i += 1
-            im.putpixel((x, y), tones[i])
-    for _ in range(w * h // 70):
-        x, y = rng.randrange(w), rng.randrange(h)
-        if math.hypot(x - cx, y - cy) > 17:
-            im.putpixel((x, y), rp[L] if rng.random() < .7 else rp[H])
-    return im
-
-
-def sparkle(im, x, y, c, big=False):
-    for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)) + (((2, 0), (-2, 0), (0, 2), (0, -2)) if big else ()):
-        if 0 <= x + dx < im.width and 0 <= y + dy < im.height:
-            im.putpixel((x + dx, y + dy), c)
 
 
 # ---------------------------------------------------------------- emblems
@@ -171,22 +138,6 @@ EYES = {
 }
 
 
-# ---------------------------------------------------------------- composition
-def sign(g, text):
-    """The brass name sign hanging over the board's top edge, chains to the frame."""
-    w = font().width(text) + 22
-    r = (88 - w // 2, -19, w, 17)
-    for cx in (r[0] + 6, r[0] + w - 7):
-        g.rect((cx, -3, 1, 3), GILT[O])
-    g.shade((r[0] + 1, r[1] + 17, w - 2, 1), .5)
-    g.box(r, VELVET, 'flat')
-    g.border(grow(r, -2), GILT[S])
-    for rx in (r[0] + 4, r[0] + w - 6):
-        g.rect((rx, r[1] + 7, 2, 2), GILT[O])
-        g.px(rx, r[1] + 7, GILT[H])
-    g.text(88 - (font().width(text) - 1) // 2, r[1] + 5, text, TEXT, shadow=VELVET[O])
-
-
 # ---------------------------------------------------------------- the selector: a full window
 def vanilla(name):
     """A vanilla item texture at 2x -- the density CoI shows its sigils at."""
@@ -220,58 +171,6 @@ def bed16():
     }).resize((32, 32), Image.NEAREST)
 
 
-def fool_sigil():
-    """The Fool pathway's sigil from CoI, at the 2x its own menus use."""
-    im = Image.open(RESOURCES / 'pack' / 'assets' / 'coi' / 'textures' / 'item' / 'gui' / 'sigil_large' / 'fool.png').convert('RGBA')
-    return im.resize((im.width * 2, im.height * 2), Image.NEAREST)
-
-
-def plaque(g, cx, cy, text):
-    """A name plaque centred on (cx, cy): straddles a card's bottom edge so the picture keeps its room."""
-    w = font().width(text) + 9
-    r = (cx - w // 2, cy - 6, w, 13)
-    g.shade((r[0] + 1, r[1] + 13, w - 2, 1), .5)
-    g.box(r, VELVET, 'flat')
-    g.border(grow(r, -1), GILT[S])
-    g.text(r[0] + 5, r[1] + 3, text, TEXT, shadow=VELVET[O])
-
-
-def picture_card(g, rect, tint, picture, text, seed, spread=6.5):
-    """A gilt-framed card over rect (a block's inner rect): the picture centred on its own sky, a plaque below."""
-    x, y, w, h = rect
-    g.shade((x + 1, y + h, w - 1, 1), .55)
-    g.box(rect, GILT, 'flat')
-    pw, ph = w - 4, h - 4
-    sky = backdrop(pw, ph, tint, pw // 2, ph // 2 - 1, seed, spread)
-    sky.alpha_composite(picture, ((pw - picture.width) // 2, (ph - picture.height) // 2 - 1))
-    g.paste(sky, x + 2, y + 2)
-    g.shade((x + 2, y + 2, pw, 1), .7)
-    plaque(g, x + w // 2, y + h - 1, text)
-
-
-ROWS = 3
-LOWER = 9 * ROWS  # first slot of the player-inventory area in guis/server_selector.yml
-
-
-def full_window(seed, cards, big):
-    """Three 3x3 cards on the chest rows, one 9x4 card over the player inventory."""
-    g = Gui(rows=ROWS, seed=seed)
-    b = full_board(ROWS)
-    inner = g.frame(b, VELVET, 'flat', t=6, speckle=.06)
-    g.panel(inner, NIGHT, 'night')
-    for top, (tint, pic, text, s) in zip((0, 3, 6), cards):
-        picture_card(g, block(top, 3, 3, ROWS), tint, pic, text, s)
-    tint, pic, text, s, spread = big
-    picture_card(g, block(LOWER, 9, 4, ROWS), tint, pic, text, s, spread=spread)
-    return g, b
-
-
-def selector():
-    return full_window(19, ((WINE, bed16(), 'BedWars', 3), (STEEL, vanilla('iron_sword'), 'Duels', 5),
-                            (MOSS, vanilla('experience_bottle'), 'Beta', 7)),
-                       (FOOL, fool_sigil(), 'Magic', 31, 15))
-
-
 def bubble16():
     """A 16x16 speech bubble in Discord's blurple, at 2x."""
     return sprite([
@@ -295,23 +194,194 @@ def bubble16():
         'd': hexc('#f2f3ff')}).resize((32, 32), Image.NEAREST)
 
 
-def all_servers():
-    """The four servers side by side, each at its own card's size: the selector in one picture."""
-    pics = [bed16(), vanilla('iron_sword'), vanilla('experience_bottle'),
-            Image.open(RESOURCES / 'pack' / 'assets' / 'coi' / 'textures' / 'item' / 'gui' / 'sigil_large' / 'fool.png').convert('RGBA')]
-    gap = 5
-    im = Image.new('RGBA', (sum(p.width for p in pics) + gap * (len(pics) - 1), 32))
-    x = 0
-    for p in pics:
-        im.alpha_composite(p, (x, (32 - p.height) // 2))
-        x += p.width + gap
+# ---------------------------------------------------------------- banners: light board, one wide banner per row pair
+LIGHT = ramp('#1e1e1e', '#555555', '#8b8b8b', '#c6c6c6', '#dbdbdb', '#ffffff')
+DARK_TEXT = hexc('#3f3f3f')
+ROWS = 3
+LOWER = 9 * ROWS  # first slot of the player-inventory area in guis/*.yml
+
+
+def tile(name, w, h):
+    """A vanilla block texture tiled over w x h, starting at its top row."""
+    t = jar_image(f'assets/minecraft/textures/block/{name}.png').convert('RGBA').crop((0, 0, 16, 16))
+    if name == 'grass_block_top':  # grey in the jar: the game tints it by biome; this is the plains green
+        t = Image.eval(t.convert('RGB'), lambda v: v).convert('RGBA')
+        px = t.load()
+        for y in range(16):
+            for x in range(16):
+                r, g_, b_, a = px[x, y]
+                px[x, y] = (r * 0x7c // 255, g_ * 0xbd // 255, b_ * 0x6b // 255, a)
+    im = Image.new('RGBA', (w, h))
+    for x in range(0, w, 16):
+        for y in range(0, h, 16):
+            im.alpha_composite(t, (x, y))
     return im
 
 
+def sky(w, h, top, bottom, seed, stars=0):
+    """A vertical gradient in four dithered bands, optionally with stars."""
+    import random
+    rng = random.Random(seed)
+    im = Image.new('RGBA', (w, h))
+    tones = [lerp(hexc(top), hexc(bottom), i / 3) for i in range(4)]
+    for y in range(h):
+        t = y / max(1, h - 1) * 3
+        i = min(3, int(t))
+        for x in range(w):
+            k = i + 1 if i < 3 and t - i > .5 and (x + y) % 2 else i
+            im.putpixel((x, y), tones[k])
+    for _ in range(stars):
+        im.putpixel((rng.randrange(w), rng.randrange(h * 2 // 3)), (255, 255, 255, 255) if rng.random() < .3 else tones[0][:3] + (255,) if False else lerp(tones[0], (255, 255, 255, 255), .6))
+    return im
+
+
+def rivet(g, x, y):
+    g.rect((x, y, 2, 2), LIGHT[L])
+    g.px(x, y, LIGHT[H])
+    g.px(x + 1, y + 1, LIGHT[S])
+
+
+def scene(top, bottom, ground, seed, stars=0, ground_h=6):
+    def draw(w, h):
+        im = sky(w, h, top, bottom, seed, stars)
+        if ground:
+            im.alpha_composite(tile(ground, w, ground_h), (0, h - ground_h))
+            im.paste((0, 0, 0, 255), (0, h - ground_h - 1, w, h - ground_h))
+            Image.Image.paste(im, lerp(tile(ground, 1, 1).getpixel((0, 0)), (0, 0, 0, 255), .55), (0, h - ground_h - 1, w, h - ground_h))
+        return im
+    return draw
+
+
+def plate(g, text):
+    """The light name plate over the board's top edge, dark caps like a vanilla title."""
+    w = font().width(text) + 22
+    r = (88 - w // 2, -16, w, 15)
+    g.box(r, LIGHT, 'flat')
+    for rx in (r[0] + 4, r[0] + w - 6):
+        rivet(g, rx, r[1] + 6)
+    g.text(88 - (font().width(text) - 1) // 2, r[1] + 4, text, DARK_TEXT)
+
+
+def fool_sigil():
+    """The Fool sigil at its native 32px: a 2-row banner has 32px of picture height."""
+    return Image.open(RESOURCES / 'pack' / 'assets' / 'coi' / 'textures' / 'item' / 'gui' / 'sigil_large' / 'fool.png').convert('RGBA')
+
+
+def label_image(text, scale):
+    """A name in big type: the game font at `scale`, glyphs set 1px tighter, white to light grey, dark outline and
+    a soft shadow -- the teleport-menu banner look."""
+    f = font()
+    im = Image.new('RGBA', (f.width(text) * scale + 4, 10 * scale))
+    x = 2
+    for ch in text:
+        g1 = Image.new('RGBA', (f.width(ch) + 1, 10))
+        adv = f.draw(g1, 0, 1, ch, (255, 255, 255, 255))
+        im.alpha_composite(g1.resize((g1.width * scale, 10 * scale), Image.NEAREST), (x, 0))
+        x += adv * scale - 1
+    px = im.load()
+    for y in range(im.height):
+        c = lerp((255, 255, 255, 255), hexc('#d6d0dc'), y / (im.height - 1))
+        for x_ in range(im.width):
+            if px[x_, y][3]:
+                px[x_, y] = c
+    im = outlined(im.crop(im.getbbox()), (30, 24, 36, 255))
+    out = Image.new('RGBA', (im.width + 1, im.height + 1))
+    shadow = Image.new('RGBA', im.size, (0, 0, 0, 255))
+    shadow.putalpha(Image.eval(im.getchannel('A'), lambda a: 255 if a else 0))
+    out.alpha_composite(shadow, (1, 1))
+    out.alpha_composite(im, (0, 0))
+    return out
+
+
+def card(g, rect, scene, picture, text, lift=6):
+    """A dark-rimmed card over rect: its scene with the picture centred above the ground strip, and a light name band
+    as wide as the card along its bottom edge, so every card's label is the same size."""
+    x, y, w, h = rect
+    band = (x, y + h - 9, w, 14)
+    g.shade((x + 1, band[1] + band[3], w - 1, 1), .6)
+    g.rect(rect, LIGHT[O])
+    iw, ih = w - 2, band[1] - y - 1
+    art = scene(iw, ih)
+    art.alpha_composite(picture, ((iw - picture.width) // 2, (ih - lift - picture.height) // 2))
+    g.paste(art, x + 1, y + 1)
+    g.rect((x + 1, y + 1, iw, 1), lerp(art.getpixel((0, 0)), (255, 255, 255, 255), .35))
+    for rx, ry in ((x + 2, y + 2), (x + w - 4, y + 2)):
+        rivet(g, rx, ry)
+    g.box(band, LIGHT, 'flat')
+    g.text(x + w // 2 - (font().width(text) - 1) // 2, band[1] + 3, text, DARK_TEXT)
+
+
+def big_card(g, rect, scene, left, right, text, bleed):
+    """The wide card: `left` and `right` at its ends (cut by the rim when bleed > 0, inset when < 0) and the name in
+    the middle in the biggest type that fits between them."""
+    x, y, w, h = rect
+    g.shade((x + 1, y + h, w - 1, 1), .6)
+    g.rect(rect, LIGHT[O])
+    iw, ih = w - 2, h - 2
+    art = scene(iw, ih)
+    art.alpha_composite(left, (-bleed, (ih - left.height) // 2))
+    art.alpha_composite(right, (iw - right.width + bleed, (ih - right.height) // 2))
+    room = iw - (left.width - bleed) - (right.width - bleed) - 4
+    lab = next(l for l in (label_image(text, s_) for s_ in (3, 2, 1)) if l.width <= room)
+    art.alpha_composite(lab, ((iw - lab.width) // 2, (ih - lab.height) // 2))
+    g.paste(art, x + 1, y + 1)
+    g.rect((x + 1, y + 1, iw, 1), lerp(art.getpixel((iw // 2, 0)), (255, 255, 255, 255), .35))
+    for rx, ry in ((x + 2, y + 2), (x + w - 4, y + 2), (x + 2, y + h - 4), (x + w - 4, y + h - 4)):
+        rivet(g, rx, ry)
+
+
+def row_card(g, rect, scene, pics, text, gap=6):
+    """The wide card with several pictures in a row along the top and the name in big type below them."""
+    x, y, w, h = rect
+    g.shade((x + 1, y + h, w - 1, 1), .6)
+    g.rect(rect, LIGHT[O])
+    iw, ih = w - 2, h - 2
+    art = scene(iw, ih)
+    px = (iw - sum(p.width for p in pics) - gap * (len(pics) - 1)) // 2
+    for p in pics:
+        art.alpha_composite(p, (px, 6 + (32 - p.height) // 2))
+        px += p.width + gap
+    lab = next(l for l in (label_image(text, s_) for s_ in (3, 2, 1)) if l.width <= iw - 12)
+    art.alpha_composite(lab, ((iw - lab.width) // 2, 42 + (ih - 6 - 42 - lab.height) // 2))
+    g.paste(art, x + 1, y + 1)
+    g.rect((x + 1, y + 1, iw, 1), lerp(art.getpixel((iw // 2, 0)), (255, 255, 255, 255), .35))
+    for rx, ry in ((x + 2, y + 2), (x + w - 4, y + 2), (x + 2, y + h - 4), (x + w - 4, y + h - 4)):
+        rivet(g, rx, ry)
+
+
+def board(seed, title, cards, big):
+    """Three 3x3 cards on the chest rows, one 9x4 card over the player inventory, on a light board."""
+    g = Gui(rows=ROWS, seed=seed)
+    x, y, w, h = full_board(ROWS)
+    b = (x, y, w, h)
+    g.box(b, LIGHT, 'flat')
+    for rx, ry in ((b[0] + 3, b[1] + 3), (b[0] + b[2] - 5, b[1] + 3), (b[0] + 3, b[1] + b[3] - 5), (b[0] + b[2] - 5, b[1] + b[3] - 5)):
+        rivet(g, rx, ry)
+    for top, args in zip((0, 3, 6), cards):
+        card(g, block(top, 3, 3, ROWS), *args)
+    (row_card if isinstance(big[1], list) else big_card)(g, block(LOWER, 9, 4, ROWS), *big)
+    plate(g, title)
+    return g, b
+
+
+def selector():
+    return board(19, 'SERVER SELECTOR', (
+        (scene('#5a1c22', '#d8664f', 'red_wool', 3, ground_h=5), bed16(), 'BedWars'),
+        (scene('#1c2c48', '#6f8fbf', 'stone_bricks', 5), vanilla('iron_sword'), 'Duels'),
+        (scene('#0f3d36', '#4fae94', 'prismarine_bricks', 7), vanilla('experience_bottle'), 'Beta'),
+    ), (scene('#2a1f45', '#7c62a8', 'amethyst_block', 31, stars=40), x2(fool_sigil()), x2(fool_sigil()).transpose(Image.FLIP_LEFT_RIGHT), 'MAGIC', 34))
+
+
 def guide():
-    return full_window(23, ((UMBER, vanilla('writable_book'), 'Rules', 11), (VELVET, bubble16(), 'Discord', 13),
-                            (STEEL, vanilla('globe_banner_pattern'), 'Website', 17)),
-                       (NIGHT, all_servers(), 'Servers', 29, 15))
+    return board(23, 'SERVER GUIDE', (
+        (scene('#3a2616', '#a87a4a', 'bookshelf', 11, ground_h=8), vanilla('writable_book'), 'Rules'),
+        (scene('#2a2f78', '#7d86e8', None, 13, stars=10), bubble16(), 'Discord'),
+        (scene('#1f4f8a', '#8cc4ef', 'grass_block_top', 17, ground_h=5), vanilla('globe_banner_pattern'), 'Website'),
+    ), (scene('#1c2c48', '#6f8fbf', 'stone_bricks', 29, stars=20), [bed16(), vanilla('iron_sword'), vanilla('experience_bottle'), fool_sigil()], 'SERVERS'))
+
+
+def x2(im):
+    return im.resize((im.width * 2, im.height * 2), Image.NEAREST)
 
 
 # ---------------------------------------------------------------- tooltips: CoI's card frame, recoloured
@@ -382,15 +452,12 @@ def preview_selector(g, hover, lines, style, path):
     scr.resize((scr.width * 3, scr.height * 3), Image.NEAREST).save(path)
 
 
-def finish(g, b, text, name, items, hover, tooltip):
-    g.brackets(b, GILT)
-    sign(g, text)
+def finish(g, name):
     g.outline()
     geo = g.save(os.path.join(PACK, 'assets', NS, 'textures', 'gui', f'{name}.png'))
     print(g.glyph_yml(f'lobby_{name}', f'{NS}:gui/{name}'))
     print(f'  title: "<white>{g.title(f"lobby_{name}")}</white>"\n')
     PREVIEWS.mkdir(parents=True, exist_ok=True)
-    print(g.preview(str(PREVIEWS / f'{name}.png'), items, hover=hover, tooltip=tooltip))
     return geo
 
 
@@ -402,14 +469,15 @@ for key, rows in EYES.items():
 
 tooltip_styles()
 g, b = selector()
-finish(g, b, 'Server Selector', 'selector', {}, None, None)
-for hover, style, lines in ((13, 'duels', ['#9CC0EF|Duels', '#8A9BB8|One opponent, one verdict.', '#8A9BB8|Prove your skill in 1v1 combat.', '', '#7EC8E3|Click to play']),
-                            (LOWER + 22, 'magic', ['#E0D0EC|Magic', '#A896C4|The survival world of Beyonders.', '#A896C4|Choose a pathway, climb the Sequences.', '', '#7EC8E3|Click to travel'])):
-    preview_selector(g, hover, lines, style, PREVIEWS / f'selector_{style}.png')
+finish(g, 'selector')
+preview_selector(g, LOWER + 22, ['#E0D0EC|Magic', '#A896C4|The world of Beyonders.', '#A896C4|Climb the Sequences.', '', '#7EC8E3|Click to travel'],
+                 'magic', PREVIEWS / 'selector_magic.png')
+preview_selector(g, 13, ['#9CC0EF|Duels', '#8A9BB8|One on one.', '#8A9BB8|Prove your skill.', '', '#7EC8E3|Click to play'],
+                 'duels', PREVIEWS / 'selector_duels.png')
 
 g, b = guide()
-finish(g, b, 'Server Guide', 'guide', {}, None, None)
-preview_selector(g, LOWER + 22, ['#ECDFAE|Server Selector', '#C8B273|Magic, BedWars, Duels and Beta.', '', '#7EC8E3|Click to open'],
+finish(g, 'guide')
+preview_selector(g, LOWER + 22, ['#ECDFAE|Servers', '#C8B273|Magic, BedWars,', '#C8B273|Duels and Beta.', '', '#7EC8E3|Click to choose'],
                  'menu', PREVIEWS / 'guide_servers.png')
 
 PREVIEWS.mkdir(parents=True, exist_ok=True)
