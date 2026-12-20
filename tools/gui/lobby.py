@@ -4,7 +4,7 @@ as wide as the card along its bottom edge; the big card carries its name in big 
 windows: three 3x3 cards on the chest rows, one 9x4 card over the player inventory, which the plugin empties while
 the menu is open. Esc closes.
 
-Server Selector: BedWars, Duels, Beta; Magic (CoI's Fool sigil) below. Server Guide: Rules, Discord, Website; Servers below.
+Server Selector: Magic (CoI's Fool sigil) on top as the main mode; BedWars, Duels, Beta below. Server Guide: Rules, Discord, Website; Servers below.
 Pictures are vanilla item textures at 2x and the Fool sigil, plus a 16px bed and speech bubble drawn here in the
 same style -- no generated art. Tooltip styles are CoI's card frame recoloured.
 
@@ -349,17 +349,19 @@ def row_card(g, rect, scene, pics, text, gap=6):
         rivet(g, rx, ry)
 
 
-def board(seed, title, cards, big):
-    """Three 3x3 cards on the chest rows, one 9x4 card over the player inventory, on a light board."""
+def board(seed, title, cards, big, big_on_top=False):
+    """Three 3x3 cards on the chest rows, one 9x4 card over the player inventory, on a light board; big_on_top swaps
+    them: the 9x4 card over the chest rows and the first lower row, the 3x3 cards over the rest and the hotbar."""
     g = Gui(rows=ROWS, seed=seed)
     x, y, w, h = full_board(ROWS)
     b = (x, y, w, h)
     g.box(b, LIGHT, 'flat')
     for rx, ry in ((b[0] + 3, b[1] + 3), (b[0] + b[2] - 5, b[1] + 3), (b[0] + 3, b[1] + b[3] - 5), (b[0] + b[2] - 5, b[1] + b[3] - 5)):
         rivet(g, rx, ry)
+    small, wide = (LOWER + 9, 0) if big_on_top else (0, LOWER)
     for top, args in zip((0, 3, 6), cards):
-        card(g, block(top, 3, 3, ROWS), *args)
-    (row_card if isinstance(big[1], list) else big_card)(g, block(LOWER, 9, 4, ROWS), *big)
+        card(g, block(small + top, 3, 3, ROWS), *args)
+    (row_card if isinstance(big[1], list) else big_card)(g, block(wide, 9, 4, ROWS), *big)
     plate(g, title)
     return g, b
 
@@ -369,7 +371,7 @@ def selector():
         (scene('#5a1c22', '#d8664f', 'red_wool', 3, ground_h=5), bed16(), 'BedWars'),
         (scene('#1c2c48', '#6f8fbf', 'stone_bricks', 5), vanilla('iron_sword'), 'Duels'),
         (scene('#0f3d36', '#4fae94', 'prismarine_bricks', 7), vanilla('experience_bottle'), 'Beta'),
-    ), (scene('#2a1f45', '#7c62a8', 'amethyst_block', 31, stars=40), x2(fool_sigil()), x2(fool_sigil()).transpose(Image.FLIP_LEFT_RIGHT), 'MAGIC', 34))
+    ), (scene('#2a1f45', '#7c62a8', 'amethyst_block', 31, stars=40), x2(fool_sigil()), x2(fool_sigil()).transpose(Image.FLIP_LEFT_RIGHT), 'MAGIC', 34), big_on_top=True)
 
 
 def guide():
@@ -470,9 +472,9 @@ for key, rows in EYES.items():
 tooltip_styles()
 g, b = selector()
 finish(g, 'selector')
-preview_selector(g, LOWER + 22, ['#E0D0EC|Magic', '#A896C4|The world of Beyonders.', '#A896C4|Climb the Sequences.', '', '#7EC8E3|Click to travel'],
+preview_selector(g, 13, ['#E0D0EC|Magic', '#A896C4|The world of Beyonders.', '#A896C4|Climb the Sequences.', '', '#7EC8E3|Click to travel'],
                  'magic', PREVIEWS / 'selector_magic.png')
-preview_selector(g, 13, ['#9CC0EF|Duels', '#8A9BB8|One on one.', '#8A9BB8|Prove your skill.', '', '#7EC8E3|Click to play'],
+preview_selector(g, LOWER + 22, ['#9CC0EF|Duels', '#8A9BB8|One on one.', '#8A9BB8|Prove your skill.', '', '#7EC8E3|Click to play'],
                  'duels', PREVIEWS / 'selector_duels.png')
 
 g, b = guide()
