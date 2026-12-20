@@ -1,80 +1,68 @@
-title:
-  en: "<gradient:#667eea:#764ba2><bold>📖 Server Guide</bold></gradient>"
-  ua: "<gradient:#667eea:#764ba2><bold>📖 Довідник сервера</bold></gradient>"
-  es: "<gradient:#667eea:#764ba2><bold>📖 Guía del Servidor</bold></gradient>"
-
+title: "<white><shift:-15><glyph:lobby_guide></white>"
 rows: 3
 
 fill:
-  enabled: true
-  material: GRAY_STAINED_GLASS_PANE
+  enabled: false
 
 items:
   rules:
-    slot: 11
+    slots: [0, 1, 2, 9, 10, 11, 18, 19, 20]
     material: BOOK
-    display_name:
-      en: "<gradient:#ffd700:#ffaa00><bold>📜 Server Rules</bold></gradient>"
-      ua: "<gradient:#ffd700:#ffaa00><bold>📜 Правила сервера</bold></gradient>"
-      es: "<gradient:#ffd700:#ffaa00><bold>📜 Reglas del Servidor</bold></gradient>"
+    item_model: wallet:invisible_botton
+    tooltip_style: lobby:menu
+    display_name: "<!italic><#ECDFAE>Server Rules</#ECDFAE>"
     lore:
-      en:
-        - "<gray>Read and follow our rules"
-        - ""
-        - "<yellow>➤ Click to view</yellow>"
-      ua:
-        - "<gray>Прочитайте та дотримуйтесь правил"
-        - ""
-        - "<yellow>➤ Натисніть щоб переглянути</yellow>"
-      es:
-        - "<gray>Lee y sigue nuestras reglas"
-        - ""
-        - "<yellow>➤ Clic para ver</yellow>"
+      - "<!italic><#C8B273>Read and follow our rules.</#C8B273>"
+      - ""
+      - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to read</#C8B273>"
     actions:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
       - "[COMMAND] rules"
       - "[CLOSE]"
 
   discord:
-    slot: 13
+    slots: [3, 4, 5, 12, 13, 14, 21, 22, 23]
     material: SLIME_BALL
-    display_name:
-      en: "<gradient:#5865F2:#7289DA><bold>💬 Discord</bold></gradient>"
-      ua: "<gradient:#5865F2:#7289DA><bold>💬 Discord</bold></gradient>"
-      es: "<gradient:#5865F2:#7289DA><bold>💬 Discord</bold></gradient>"
+    item_model: wallet:invisible_botton
+    tooltip_style: lobby:menu
+    display_name: "<!italic><#ECDFAE>Discord</#ECDFAE>"
     lore:
-      en:
-        - "<gray>Join our community!"
-        - ""
-        - "<gradient:#5865F2:#7289DA>discord.gg/mysterria</gradient>"
-      ua:
-        - "<gray>Приєднуйтесь до спільноти!"
-        - ""
-        - "<gradient:#5865F2:#7289DA>discord.gg/mysterria</gradient>"
-      es:
-        - "<gray>¡Únete a nuestra comunidad!"
-        - ""
-        - "<gradient:#5865F2:#7289DA>discord.gg/mysterria</gradient>"
-    actions: []
+      - "<!italic><#C8B273>Join our community.</#C8B273>"
+      - "<!italic><#7EC8E3>discord.gg/mysterria</#7EC8E3>"
+      - ""
+      - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>for the link</#C8B273>"
+    actions:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - "[MESSAGE] messages.discord_link"
+      - "[CLOSE]"
+
+  website:
+    slots: [6, 7, 8, 15, 16, 17, 24, 25, 26]
+    material: MAP
+    item_model: wallet:invisible_botton
+    tooltip_style: lobby:menu
+    display_name: "<!italic><#ECDFAE>Website</#ECDFAE>"
+    lore:
+      - "<!italic><#C8B273>Our home on the web.</#C8B273>"
+      - "<!italic><#7EC8E3>mysterria.net</#7EC8E3>"
+      - ""
+      - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>for the link</#C8B273>"
+    actions:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - "[MESSAGE] messages.website_link"
+      - "[CLOSE]"
 
   servers:
-    slot: 15
+    # 27..62 is the player-inventory area: the menu covers it and empties it while open
+    slots: [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]
     material: NETHER_STAR
-    display_name:
-      en: "<gradient:#ff6b6b:#ee5a52><bold>🌟 Server Selector</bold></gradient>"
-      ua: "<gradient:#ff6b6b:#ee5a52><bold>🌟 Вибір Серверів</bold></gradient>"
-      es: "<gradient:#ff6b6b:#ee5a52><bold>🌟 Selector de Servidores</bold></gradient>"
+    item_model: wallet:invisible_botton
+    tooltip_style: lobby:menu
+    display_name: "<!italic><#ECDFAE>Server Selector</#ECDFAE>"
     lore:
-      en:
-        - "<gray>Browse all game modes"
-        - ""
-        - "<yellow>➤ Click to open</yellow>"
-      ua:
-        - "<gray>Перегляньте всі режими гри"
-        - ""
-        - "<yellow>➤ Натисніть щоб відкрити</yellow>"
-      es:
-        - "<gray>Explora todos los modos de juego"
-        - ""
-        - "<yellow>➤ Clic para abrir</yellow>"
+      - "<!italic><#C8B273>Magic, BedWars, Duels and Beta.</#C8B273>"
+      - ""
+      - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to open</#C8B273>"
     actions:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
       - "[MENU] server_selector"

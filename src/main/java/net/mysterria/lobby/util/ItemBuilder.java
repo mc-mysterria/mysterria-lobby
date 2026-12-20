@@ -1,12 +1,9 @@
 package net.mysterria.lobby.util;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import net.mysterria.lobby.MysterriaLobby;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -48,12 +45,6 @@ public class ItemBuilder {
         return this;
     }
 
-    public ItemBuilder localizedDisplayName(Player player, String path) {
-        String name = MysterriaLobby.getInstance().getLangManager().getLocalizedString(player, path);
-        meta.displayName(miniMessage.deserialize(name).decoration(TextDecoration.ITALIC, false));
-        return this;
-    }
-
     public ItemBuilder lore(List<Component> lore) {
         meta.lore(lore);
         return this;
@@ -67,12 +58,6 @@ public class ItemBuilder {
         return this;
     }
 
-    public ItemBuilder localizedLore(Player player, String path) {
-        List<Component> lore = MysterriaLobby.getInstance().getLangManager().getLocalizedComponentList(player, path);
-        meta.lore(lore);
-        return this;
-    }
-
     public ItemBuilder customModelData(int data) {
         meta.setCustomModelData(data);
         return this;
@@ -80,6 +65,11 @@ public class ItemBuilder {
 
     public ItemBuilder itemModel(String key) {
         if (key != null && !key.isEmpty()) meta.setItemModel(NamespacedKey.fromString(key));
+        return this;
+    }
+
+    public ItemBuilder tooltipStyle(String key) {
+        if (key != null && !key.isEmpty()) meta.setTooltipStyle(NamespacedKey.fromString(key));
         return this;
     }
 

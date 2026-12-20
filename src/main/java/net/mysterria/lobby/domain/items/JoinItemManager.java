@@ -1,6 +1,7 @@
 package net.mysterria.lobby.domain.items;
 
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.Text;
 import net.mysterria.lobby.util.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -38,9 +39,10 @@ public class JoinItemManager {
             List<String> actions = itemSection.getStringList("actions");
             
             ItemBuilder builder = new ItemBuilder(material, amount)
-                    .localizedDisplayName(player, displayNamePath)
-                    .localizedLore(player, lorePath)
+                    .displayName(Text.of(plugin.getConfig(), displayNamePath))
+                    .lore(Text.list(plugin.getConfig(), lorePath))
                     .itemModel(itemSection.getString("item_model"))
+                    .tooltipStyle(itemSection.getString("tooltip_style"))
                     .unbreakable(true);
             
             if (customModelData > 0) {

@@ -60,9 +60,7 @@ public class ActionExecutor {
     }
 
     private static void sendMessage(Player player, String message) {
-        String localizedMessage = MysterriaLobby.getInstance().getLangManager()
-                .getLocalizedString(player, message);
-        player.sendMessage(miniMessage.deserialize(localizedMessage));
+        player.sendMessage(miniMessage.deserialize(MysterriaLobby.getInstance().getConfig().getString(message, "")));
     }
 
     private static void playSound(Player player, String soundData) {

@@ -24,44 +24,33 @@ No test suite exists. The `.claude/settings.local.json` pre-allows `./gradlew bu
 
 **Manager initialization order** (matters for dependencies):
 1. `ConfigManager` — wraps config.yml
-2. `LangManager` — reads language keys / available language list
-3. `GuiManager` — scans `guis/*.yml` files + backward-compat `config.yml#menus`
-4. `TeleportManager` — loads `teleport-zones.yml`
-5. `PlayerVisibilityManager`, `WorldProtectionManager`, `JoinItemManager`, `SpawnManager`
-6. `ActionBarManager`, `AnnouncementManager`, `BossBarManager`, `DoubleJumpManager`
+2. `GuiManager` — scans `guis/*.yml` files + backward-compat `config.yml#menus`
+3. `TeleportManager` — loads `teleport-zones.yml`
+4. `PlayerVisibilityManager`, `WorldProtectionManager`, `JoinItemManager`, `SpawnManager`
+5. `ActionBarManager`, `AnnouncementManager`, `BossBarManager`, `DoubleJumpManager`
 
 **Package layout**:
 - `commands/` — LiteCommand handlers (annotated `@Command`, `@Execute`)
-- `config/` — `ConfigManager` (config.yml) and `LangManager` (multi-language)
+- `config/` — `ConfigManager` (config.yml)
 - `domain/` — core logic split into `actions/`, `items/`, `player/`, `protection/`, `spawn/`, `zones/`
 - `feature/` — optional lobby features: `actionbar/`, `announcement/`, `bossbar/`, `doublejump/`
 - `gui/` — `GuiManager` (file-per-GUI system)
 - `listeners/` — Bukkit event handlers
-- `util/` — `ItemBuilder` (fluent ItemStack builder), `SkullUtil` (custom skull textures)
+- `util/` — `ItemBuilder` (fluent ItemStack builder), `SkullUtil` (custom skull textures), `Text` (MiniMessage from config)
 
 ## Key Design Patterns
 
-### Localization
-`LangManager` auto-detects player locale (`Player.locale()`) and maps it to a language code (e.g. `uk_UA → "ua"`). Available languages are set via `language.available` list in config.yml (falls back to auto-detection from `join.items` keys for backward compat). Per-player overrides stored in memory.
-
-All text keys have language sub-keys:
-```yaml
-display_name:
-  en: "<gold>Text</gold>"
-  ua: "<gold>Текст</gold>"
-```
-
-Two overload families exist on `LangManager`:
-- `getLocalizedComponent(player, "config.path")` — reads from `plugin.getConfig()` (config.yml)
-- `getLocalizedComponent(player, fileConfig, "path")` — reads from a `FileConfiguration` (GUI files)
+### Text
+The lobby is English-only: every text key is a plain MiniMessage string (or a list of them for lore), with no
+language sub-keys. `Text.of(config, "path")` / `Text.list(config, "path")` read one from config.yml or a GUI file
+and turn italics off.
 
 ### File-per-GUI System
 `GuiManager` loads one GUI per `.yml` file from `{dataFolder}/guis/`. Default files are copied from `src/main/resources/guis/` on first run. GUI files are hot-reloaded via `/lobby reload` — no server restart needed.
 
 GUI file format:
 ```yaml
-title:
-  en: "..."
+title: "..."
 rows: 3
 fill:
   enabled: true
@@ -71,19 +60,20 @@ items:
     slot: 13
     material: DIAMOND
     amount: 1
-    display_name:
-      en: "..."
-    lore:
-      en: ["..."]
+    display_name: "..."
+    lore: ["..."]
     actions:
       - "[MENU] other_gui"
     custom_model_data: 0
-    item_model: ""    # e.g. lobby:gui/back; wallet:invisible_botton for buttons painted into the background
+    item_model: ""    # e.g. lobby:hotbar/guide; wallet:invisible_botton for buttons painted into the background
+    tooltip_style: "" # e.g. lobby:magic (tooltip sprites written by tools/gui/lobby.py)
     texture_url: ""   # for PLAYER_HEAD custom skins
 ```
 
 `slots: [0, 1, 2, 9, 10, 11, 18, 19, 20]` instead of `slot` puts the same item in every listed slot (one big
-picture button). A textured menu sets `fill.enabled: false` and a title of `<white><shift:N><glyph:id></white>`:
+picture button). Slots from `9 * rows` up are the player-inventory area (`9 * rows + 27..35` is the hotbar): a menu
+that uses them is a full window. `GuiManager.coverInventory` empties the player's inventory while it is open, puts
+those items there and gives the join items back on close (the lobby inventory only ever holds join items). A textured menu sets `fill.enabled: false` and a title of `<white><shift:N><glyph:id></white>`:
 Nexo swaps the glyph tag for the background art. The lobby's art, icons and glyphs come from `tools/gui/lobby.py`,
 which writes into mysterria-resources (`pack/assets/lobby`, `glyphs/lobby.yml`).
 
@@ -115,7 +105,7 @@ All features in `feature/` are independently enabled via config (`bossbar.enable
 ## Configuration Files
 
 Located in the plugin data folder (`plugins/MysterriaLobby/`):
-- `config.yml` — join items, language, messages, and all feature settings
+- `config.yml` — join items, messages, and all feature settings
 - `guis/*.yml` — one file per GUI; auto-created from `src/main/resources/guis/` defaults
 - `teleport-zones.yml` — zone bounding boxes, destination servers, delays, permissions
 - `player-visibility.yml` — cooldown, messages, item slot

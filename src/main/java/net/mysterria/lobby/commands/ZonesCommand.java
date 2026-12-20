@@ -8,6 +8,7 @@ import dev.rollczi.litecommands.annotations.execute.Execute;
 import dev.rollczi.litecommands.annotations.permission.Permission;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.Text;
 import net.mysterria.lobby.domain.zones.TeleportZone;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -172,7 +173,7 @@ public class ZonesCommand {
 
         showZoneBoundaries(player, zone, 10);
 
-        player.sendMessage(plugin.getLangManager().getLocalizedComponent(player, "teleport.bounds_shown").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
+        player.sendMessage(Text.of(plugin.getConfig(), "teleport.bounds_shown").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
     }
 
     @Execute(name = "togglesea")
@@ -187,9 +188,9 @@ public class ZonesCommand {
         boolean isEnabled = plugin.getTeleportManager().toggleSeaEffect(zone.getId());
 
         if (isEnabled) {
-            player.sendMessage(plugin.getLangManager().getLocalizedComponent(player, "teleport.sea_enabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
+            player.sendMessage(Text.of(plugin.getConfig(), "teleport.sea_enabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
         } else {
-            player.sendMessage(plugin.getLangManager().getLocalizedComponent(player, "teleport.sea_disabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
+            player.sendMessage(Text.of(plugin.getConfig(), "teleport.sea_disabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
         }
     }
 

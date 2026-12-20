@@ -45,11 +45,11 @@ public class BossBarManager {
     public void show(Player player) {
         if (!enabled) return;
         BossBar bar = playerBossBars.computeIfAbsent(player.getUniqueId(), k -> BossBar.bossBar(
-                mm.deserialize(plugin.getLangManager().getLocalizedString(player, "bossbar.text")),
+                mm.deserialize(plugin.getConfig().getString("bossbar.text", "")),
                 progress, color, overlay
         ));
         // Refresh text for player's language
-        bar.name(mm.deserialize(plugin.getLangManager().getLocalizedString(player, "bossbar.text")));
+        bar.name(mm.deserialize(plugin.getConfig().getString("bossbar.text", "")));
         player.showBossBar(bar);
     }
 

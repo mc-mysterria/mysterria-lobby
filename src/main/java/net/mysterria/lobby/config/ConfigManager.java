@@ -28,10 +28,6 @@ public class ConfigManager {
         return plugin.getConfig().getBoolean("general.teleport_to_spawn", true);
     }
     
-    public boolean isManualLanguageSelectionAllowed() {
-        return plugin.getConfig().getBoolean("language.allow_manual_selection", true);
-    }
-
     public boolean isAllowFlight() {
         return plugin.getConfig().getBoolean("general.allow_flight", false);
     }

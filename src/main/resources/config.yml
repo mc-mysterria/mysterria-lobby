@@ -2,21 +2,10 @@
 # This shows all available features and options
 
 general:
-  firework_on_join: true
+  firework_on_join: false
   heal_on_join: true
   teleport_to_spawn: true
   allow_flight: false
-
-# Language system - automatically detects client locale
-language:
-  default: "en"
-  # Explicit list of available languages. If empty, auto-detected from join.items keys.
-  available:
-    - en
-    - ua
-    - es
-  # Allow players to manually override their language with /lobby setlang
-  allow_manual_selection: true
 
 # Player visibility toggle system
 player_hider:
@@ -24,303 +13,100 @@ player_hider:
   slot: 8
   toggle_item:
     shown:
-      name:
-        en: "<gradient:#4CAF50:#45a049><bold>👥 Players Visible</bold></gradient>"
-        ua: "<gradient:#4CAF50:#45a049><bold>👥 Гравці видимі</bold></gradient>"
-        es: "<gradient:#4CAF50:#45a049><bold>👥 Jugadores Visibles</bold></gradient>"
+      item_model: lobby:hotbar/players_shown
+      tooltip_style: lobby:menu
+      name: "<!italic><#ECDFAE>Players Visible</#ECDFAE>"
       lore:
-        en:
-          - "<gray>Click to hide all players"
-          - ""
-          - "<gradient:#81c784:#66bb6a>✅ Players are currently visible</gradient>"
-        ua:
-          - "<gray>Натисніть, щоб приховати всіх гравців"
-          - ""
-          - "<gradient:#81c784:#66bb6a>✅ Гравці зараз видимі</gradient>"
-        es:
-          - "<gray>Haz clic para ocultar jugadores"
-          - ""
-          - "<gradient:#81c784:#66bb6a>✅ Los jugadores están visibles</gradient>"
+        - "<!italic><#80FF80>✔ Players are visible</#80FF80>"
+        - ""
+        - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to hide all players</#C8B273>"
     hidden:
-      name:
-        en: "<gradient:#f44336:#d32f2f><bold>👻 Players Hidden</bold></gradient>"
-        ua: "<gradient:#f44336:#d32f2f><bold>👻 Гравці приховані</bold></gradient>"
-        es: "<gradient:#f44336:#d32f2f><bold>👻 Jugadores Ocultos</bold></gradient>"
+      item_model: lobby:hotbar/players_hidden
+      tooltip_style: lobby:menu
+      name: "<!italic><#ECDFAE>Players Hidden</#ECDFAE>"
       lore:
-        en:
-          - "<gray>Click to show all players"
-          - ""
-          - "<gradient:#ef5350:#e53935>❌ Players are currently hidden</gradient>"
-        ua:
-          - "<gray>Натисніть, щоб показати всіх гравців"
-          - ""
-          - "<gradient:#ef5350:#e53935>❌ Гравці зараз приховані</gradient>"
-        es:
-          - "<gray>Haz clic para mostrar jugadores"
-          - ""
-          - "<gradient:#ef5350:#e53935>❌ Los jugadores están ocultos</gradient>"
+        - "<!italic><#FF8080>✘ Players are hidden</#FF8080>"
+        - ""
+        - "<!italic><#7EC8E3>Click</#7EC8E3> <#C8B273>to show all players</#C8B273>"
 
 # Join screen: title and welcome message
 join:
   title:
     enabled: true
-    title:
-      en: "<gradient:#667eea:#764ba2><bold>Welcome!</bold></gradient>"
-      ua: "<gradient:#667eea:#764ba2><bold>Ласкаво просимо!</bold></gradient>"
-      es: "<gradient:#667eea:#764ba2><bold>¡Bienvenido!</bold></gradient>"
-    subtitle:
-      en: "<gray>Enjoy your stay on Mysterria</gray>"
-      ua: "<gray>Приємного перебування на Mysterria</gray>"
-      es: "<gray>Disfruta tu estancia en Mysterria</gray>"
+    title: "<gradient:#C0A8E0:#7EC8E3>Welcome</gradient>"
+    subtitle: "<#D4C0F0>Enjoy your stay on Mysterria.</#D4C0F0>"
     fade_in: 10
     stay: 70
     fade_out: 20
   message:
     enabled: true
-    en: "<gradient:#667eea:#764ba2>✦</gradient> <gray>Welcome back, <gradient:#ffd700:#ffaa00>{player}</gradient>!"
-    ua: "<gradient:#667eea:#764ba2>✦</gradient> <gray>З поверненням, <gradient:#ffd700:#ffaa00>{player}</gradient>!"
-    es: "<gradient:#667eea:#764ba2>✦</gradient> <gray>¡Bienvenido de vuelta, <gradient:#ffd700:#ffaa00>{player}</gradient>!"
+    text: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Welcome back, <#C0A8E0>{player}</#C0A8E0>.</#D4C0F0>"
   items:
     server_info:
       slot: 0
       material: ENCHANTED_BOOK
+      item_model: lobby:hotbar/guide
+      tooltip_style: lobby:menu
       amount: 1
-      display_name:
-        en: "<gradient:#667eea:#764ba2><bold>📖 Server Guide</bold></gradient>"
-        ua: "<gradient:#667eea:#764ba2><bold>📖 Довідник сервера</bold></gradient>"
-        es: "<gradient:#667eea:#764ba2><bold>📖 Guía del Servidor</bold></gradient>"
+      display_name: "<!italic><#ECDFAE>Server Guide</#ECDFAE>"
       lore:
-        en:
-          - "<gray>Everything you need to know"
-          - "<gradient:#ffd700:#ffaa00>✨ Rules, commands, and more!</gradient>"
-          - ""
-          - "<yellow>➤ Right-click to open</yellow>"
-        ua:
-          - "<gray>Все, що вам потрібно знати"
-          - "<gradient:#ffd700:#ffaa00>✨ Правила, команди та інше!</gradient>"
-          - ""
-          - "<yellow>➤ ПКМ щоб відкрити</yellow>"
-        es:
-          - "<gray>Todo lo que necesitas saber"
-          - "<gradient:#ffd700:#ffaa00>✨ Reglas, comandos y más!</gradient>"
-          - ""
-          - "<yellow>➤ Clic derecho para abrir</yellow>"
+        - "<!italic><#C8B273>Everything you need to know.</#C8B273>"
+        - "<!italic><#C8B273>Rules, commands and more.</#C8B273>"
+        - ""
+        - "<!italic><#7EC8E3>Right-click</#7EC8E3> <#C8B273>to open</#C8B273>"
       actions:
         - "[MENU] server_info"
 
     server_selector:
       slot: 4
       material: NETHER_STAR
-      display_name:
-        en: "<gradient:#ff6b6b:#ee5a52><bold>🌟 Server Selector</bold></gradient>"
-        ua: "<gradient:#ff6b6b:#ee5a52><bold>🌟 Вибір серверів</bold></gradient>"
-        es: "<gradient:#ff6b6b:#ee5a52><bold>🌟 Selector de Servidores</bold></gradient>"
+      item_model: lobby:hotbar/selector
+      tooltip_style: lobby:menu
+      display_name: "<!italic><#ECDFAE>Server Selector</#ECDFAE>"
       lore:
-        en:
-          - "<gray>Travel to different game modes"
-          - "<gradient:#4ecdc4:#45b7aa>🚀 Survival, Creative, Minigames!</gradient>"
-          - ""
-          - "<yellow>➤ Right-click to choose</yellow>"
-        ua:
-          - "<gray>Подорожуйте різними ігровими режимами"
-          - "<gradient:#4ecdc4:#45b7aa>🚀 Виживання, Творчість, Міні-ігри!</gradient>"
-          - ""
-          - "<yellow>➤ ПКМ щоб обрати</yellow>"
-        es:
-          - "<gray>Viaja a diferentes modos de juego"
-          - "<gradient:#4ecdc4:#45b7aa>🚀 Supervivencia, Creativo, Minijuegos!</gradient>"
-          - ""
-          - "<yellow>➤ Clic derecho para elegir</yellow>"
+        - "<!italic><#C8B273>Travel to the other game modes.</#C8B273>"
+        - "<!italic><#C8B273>Magic, BedWars, Duels and Beta.</#C8B273>"
+        - ""
+        - "<!italic><#7EC8E3>Right-click</#7EC8E3> <#C8B273>to choose</#C8B273>"
       actions:
         - "[SERVER_SELECTOR]"
 
-    language_selector:
-      slot: 7
-      material: PLAYER_HEAD
-      texture_url: "28b9f52e36aa5c7caaa1e7f26ea97e28f635e8eac9aef74cec97f465f5a6b51"
-      display_name:
-        en: "<gradient:#a8e6cf:#7fcdcd><bold>🌍 Language / Мова / Idioma</bold></gradient>"
-        ua: "<gradient:#a8e6cf:#7fcdcd><bold>🌍 Language / Мова / Idioma</bold></gradient>"
-        es: "<gradient:#a8e6cf:#7fcdcd><bold>🌍 Language / Мова / Idioma</bold></gradient>"
-      lore:
-        en:
-          - "<gray>Change your language preference"
-          - "<gradient:#ff8a80:#ff5722>🌟 English, Українська, Español</gradient>"
-          - ""
-          - "<yellow>➤ Right-click to select</yellow>"
-        ua:
-          - "<gray>Змініть налаштування мови"
-          - "<gradient:#ff8a80:#ff5722>🌟 English, Українська, Español</gradient>"
-          - ""
-          - "<yellow>➤ ПКМ щоб обрати</yellow>"
-        es:
-          - "<gray>Cambia tu preferencia de idioma"
-          - "<gradient:#ff8a80:#ff5722>🌟 English, Українська, Español</gradient>"
-          - ""
-          - "<yellow>➤ Clic derecho para seleccionar</yellow>"
-      actions:
-        - "[MENU] language_menu"
-
-    cosmetics:
-      slot: 6
-      material: DIAMOND
-      display_name:
-        en: "<gradient:#e91e63:#9c27b0><bold>💎 Cosmetics</bold></gradient>"
-        ua: "<gradient:#e91e63:#9c27b0><bold>💎 Косметика</bold></gradient>"
-        es: "<gradient:#e91e63:#9c27b0><bold>💎 Cosméticos</bold></gradient>"
-      lore:
-        en:
-          - "<gray>Customize your appearance"
-          - "<gradient:#f06292:#ba68c8>✨ Trails, pets, and more!</gradient>"
-          - ""
-          - "<red>⚠ Coming Soon!</red>"
-        ua:
-          - "<gray>Налаштуйте свій вигляд"
-          - "<gradient:#f06292:#ba68c8>✨ Сліди, вихованці та інше!</gradient>"
-          - ""
-          - "<red>⚠ Незабаром!</red>"
-        es:
-          - "<gray>Personaliza tu apariencia"
-          - "<gradient:#f06292:#ba68c8>✨ Rastros, mascotas y más!</gradient>"
-          - ""
-          - "<red>⚠ Próximamente!</red>"
-      actions:
-        - "[MESSAGE] messages.coming_soon"
-
 # Message system
 messages:
-  discord_link:
-    en: "<click:open_url:https://discord.gg/misterria><gradient:#7289da:#5865f2>🎮 Join our Discord community: <u>discord.gg/misterria</u></gradient></click>"
-    ua: "<click:open_url:https://discord.gg/misterria><gradient:#7289da:#5865f2>🎮 Приєднуйтесь до нашої Discord спільноти: <u>discord.gg/misterria</u></gradient></click>"
-    es: "<click:open_url:https://discord.gg/misterria><gradient:#7289da:#5865f2>🎮 Únete a nuestra comunidad Discord: <u>discord.gg/misterria</u></gradient></click>"
-
-  website_link:
-    en: "<click:open_url:https://mysterria.net><gradient:#ff9a9e:#fecfef>🌐 Visit our website: <u>mysterria.net</u></gradient></click>"
-    ua: "<click:open_url:https://mysterria.net><gradient:#ff9a9e:#fecfef>🌐 Відвідайте наш сайт: <u>mysterria.net</u></gradient></click>"
-    es: "<click:open_url:https://mysterria.net><gradient:#ff9a9e:#fecfef>🌐 Visita nuestro sitio web: <u>mysterria.net</u></gradient></click>"
-
-  vote_links:
-    en: |
-      <gradient:#4caf50:#2e7d32><bold>🗳️ Vote for Mysterria Network!</bold></gradient>
-      
-      <yellow>Vote on these sites for rewards:</yellow>
-      <click:open_url:https://minecraftservers.org/vote/123456><green>• MinecraftServers.org</green></click>
-      <click:open_url:https://minecraft-mp.com/server/123456><green>• Minecraft-MP.com</green></click>
-      <click:open_url:https://topminecraftservers.org/vote/123456><green>• TopMinecraftServers.org</green></click>
-      
-      <gradient:#66bb6a:#4caf50>💰 Each vote gives you rewards!</gradient>
-    ua: |
-      <gradient:#4caf50:#2e7d32><bold>🗳️ Голосуйте за Mysterria Network!</bold></gradient>
-      
-      <yellow>Голосуйте на цих сайтах за нагороди:</yellow>
-      <click:open_url:https://minecraftservers.org/vote/123456><green>• MinecraftServers.org</green></click>
-      <click:open_url:https://minecraft-mp.com/server/123456><green>• Minecraft-MP.com</green></click>
-      <click:open_url:https://topminecraftservers.org/vote/123456><green>• TopMinecraftServers.org</green></click>
-      
-      <gradient:#66bb6a:#4caf50>💰 Кожен голос дає вам нагороди!</gradient>
-    es: |
-      <gradient:#4caf50:#2e7d32><bold>🗳️ ¡Vota por Mysterria Network!</bold></gradient>
-      
-      <yellow>Vota en estos sitios para obtener recompensas:</yellow>
-      <click:open_url:https://minecraftservers.org/vote/123456><green>• MinecraftServers.org</green></click>
-      <click:open_url:https://minecraft-mp.com/server/123456><green>• Minecraft-MP.com</green></click>
-      <click:open_url:https://topminecraftservers.org/vote/123456><green>• TopMinecraftServers.org</green></click>
-      
-      <gradient:#66bb6a:#4caf50>💰 ¡Cada voto te da recompensas!</gradient>
-
-  coming_soon:
-    en: "<gradient:#e91e63:#9c27b0>💎 Cosmetics system is coming soon! Stay tuned for amazing customization options!</gradient>"
-    ua: "<gradient:#e91e63:#9c27b0>💎 Система косметики незабаром! Очікуйте дивовижні можливості налаштування!</gradient>"
-    es: "<gradient:#e91e63:#9c27b0>💎 ¡El sistema de cosméticos llega pronto! ¡Mantente atento a increíbles opciones de personalización!</gradient>"
-
-# Teleport system messages
+  discord_link: "<#8B52B8>❖</#8B52B8> <click:open_url:https://discord.gg/mysterria><#D4C0F0>Join our Discord community: <#7EC8E3><u>discord.gg/mysterria</u></#7EC8E3></#D4C0F0></click>"
+  website_link: "<#8B52B8>❖</#8B52B8> <click:open_url:https://mysterria.net><#D4C0F0>Visit our website: <#7EC8E3><u>mysterria.net</u></#7EC8E3></#D4C0F0></click>"
+  coming_soon: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Cosmetics are coming soon. Stay tuned.</#D4C0F0>"
 teleport:
-  no_permission:
-    en: "<red>⛔ You don't have permission to access this teleporter!</red>"
-    ua: "<red>⛔ У вас немає дозволу для доступу до цього телепорта!</red>"
-    es: "<red>⛔ ¡No tienes permiso para acceder a este teletransportador!</red>"
-    
-  detected:
-    en: "<gradient:#4dd0e1:#26c6da>🌊 You've touched the portal waves! Slow falling activated. Teleporting to <white>%server%</white> in <yellow>%delay%</yellow> seconds...</gradient>"
-    ua: "<gradient:#4dd0e1:#26c6da>🌊 Ви торкнулися хвиль порталу! Повільне падіння активовано. Телепортація до <white>%server%</white> через <yellow>%delay%</yellow> секунд...</gradient>"
-    es: "<gradient:#4dd0e1:#26c6da>🌊 ¡Has tocado las olas del portal! Caída lenta activada. Teletransportando a <white>%server%</white> en <yellow>%delay%</yellow> segundos...</gradient>"
-    
-  title:
-    en: "<gradient:#a8e6cf:#7fcdcd><bold>✨ Teleporting!</bold></gradient>"
-    ua: "<gradient:#a8e6cf:#7fcdcd><bold>✨ Телепортація!</bold></gradient>"
-    es: "<gradient:#a8e6cf:#7fcdcd><bold>✨ ¡Teletransportando!</bold></gradient>"
-    
-  subtitle:
-    en: "<gray>Connecting to <yellow>%server%</yellow>...</gray>"
-    ua: "<gray>Підключення до <yellow>%server%</yellow>...</gray>"
-    es: "<gray>Conectando a <yellow>%server%</yellow>...</gray>"
-    
-  bounds_shown:
-    en: "<gradient:#00d4ff:#0099cc>🔍 Showing boundaries for zone '<white>%zone%</white>' for 10 seconds!</gradient>"
-    ua: "<gradient:#00d4ff:#0099cc>🔍 Показ меж для зони '<white>%zone%</white>' протягом 10 секунд!</gradient>"
-    es: "<gradient:#00d4ff:#0099cc>🔍 ¡Mostrando límites de la zona '<white>%zone%</white>' por 10 segundos!</gradient>"
-    
-  sea_enabled:
-    en: "<gradient:#4dd0e1:#26c6da>🌊 Sea effect <green>enabled</green> for zone '<white>%zone%</white>'!</gradient>"
-    ua: "<gradient:#4dd0e1:#26c6da>🌊 Ефект моря <green>увімкнено</green> для зони '<white>%zone%</white>'!</gradient>"
-    es: "<gradient:#4dd0e1:#26c6da>🌊 ¡Efecto de mar <green>habilitado</green> para la zona '<white>%zone%</white>'!</gradient>"
-    
-  sea_disabled:
-    en: "<gradient:#4dd0e1:#26c6da>🌊 Sea effect <red>disabled</red> for zone '<white>%zone%</white>'.</gradient>"
-    ua: "<gradient:#4dd0e1:#26c6da>🌊 Ефект моря <red>вимкнено</red> для зони '<white>%zone%</white>'.</gradient>"
-    es: "<gradient:#4dd0e1:#26c6da>🌊 Efecto de mar <red>deshabilitado</red> para la zona '<white>%zone%</white>'.</gradient>"
-
-# ─────────────────────────────────────────
-# LOBBY FEATURES
-# ─────────────────────────────────────────
-
-# Boss bar shown to all players in the lobby
+  no_permission: "<#8B52B8>❖</#8B52B8> <#D4C0F0>That portal is beyond your authority.</#D4C0F0>"
+  detected: "<#8B52B8>❖</#8B52B8> <#D4C0F0>The portal waves slow your fall. Travelling to <#C0A8E0>%server%</#C0A8E0> in <#7EC8E3>%delay%</#7EC8E3> seconds.</#D4C0F0>"
+  title: "<gradient:#C0A8E0:#7EC8E3>Travelling</gradient>"
+  subtitle: "<#D4C0F0>Connecting to <#C0A8E0>%server%</#C0A8E0>...</#D4C0F0>"
+  bounds_shown: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Showing the bounds of zone <#7EC8E3>%zone%</#7EC8E3> for 10 seconds.</#D4C0F0>"
+  sea_enabled: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Sea effect <#80FF80>enabled</#80FF80> for zone <#7EC8E3>%zone%</#7EC8E3>.</#D4C0F0>"
+  sea_disabled: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Sea effect <#FF8080>disabled</#FF8080> for zone <#7EC8E3>%zone%</#7EC8E3>.</#D4C0F0>"
 bossbar:
   enabled: false
   color: BLUE       # BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
   style: PROGRESS   # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
   progress: 1.0
-  text:
-    en: "<gradient:#667eea:#764ba2>✦ Welcome to Mysterria Network ✦</gradient>"
-    ua: "<gradient:#667eea:#764ba2>✦ Ласкаво просимо до Mysterria Network ✦</gradient>"
-    es: "<gradient:#667eea:#764ba2>✦ Bienvenido a Mysterria Network ✦</gradient>"
-
-# Rotating action bar messages sent to all online players
-# Supports placeholders: {online}, {max}, {player}
+  text: "<gradient:#C0A8E0:#7EC8E3>Welcome to Mysterria Network</gradient>"
 action_bar:
   enabled: false
   switch_interval: 100   # ticks between message switches (100 = 5 s)
   messages:
-    1:
-      en: "<gradient:#ffd700:#ffaa00>✦ {online} players online ✦</gradient>"
-      ua: "<gradient:#ffd700:#ffaa00>✦ {online} гравців онлайн ✦</gradient>"
-      es: "<gradient:#ffd700:#ffaa00>✦ {online} jugadores en línea ✦</gradient>"
-    2:
-      en: "<gray>Join our Discord: <gradient:#667eea:#764ba2>discord.gg/mysterria</gradient>"
-      ua: "<gray>Discord: <gradient:#667eea:#764ba2>discord.gg/mysterria</gradient>"
-      es: "<gray>Discord: <gradient:#667eea:#764ba2>discord.gg/mysterria</gradient>"
-
-# Periodic broadcast messages sent to all players in chat
+    1: "<#D4C0F0><#7EC8E3>{online}</#7EC8E3> players online</#D4C0F0>"
+    2: "<#D4C0F0>Join our Discord: <#7EC8E3>discord.gg/mysterria</#7EC8E3></#D4C0F0>"
 announcements:
   enabled: false
   interval: 180   # seconds between announcements
   messages:
-    1:
-      en: "<gradient:#667eea:#764ba2>💬 Join our Discord community! discord.gg/mysterria</gradient>"
-      ua: "<gradient:#667eea:#764ba2>💬 Приєднуйтесь до Discord! discord.gg/mysterria</gradient>"
-      es: "<gradient:#667eea:#764ba2>💬 ¡Únete a Discord! discord.gg/mysterria</gradient>"
-    2:
-      en: "<gradient:#ffd700:#ffaa00>🌟 Explore all game modes with the Server Selector!</gradient>"
-      ua: "<gradient:#ffd700:#ffaa00>🌟 Досліджуйте режими через Вибір Серверів!</gradient>"
-      es: "<gradient:#ffd700:#ffaa00>🌟 ¡Explora todos los modos con el Selector de Servidores!</gradient>"
-
-# Double jump — players can jump again mid-air
+    1: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Join our Discord community: <#7EC8E3>discord.gg/mysterria</#7EC8E3></#D4C0F0>"
+    2: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Explore every game mode with the <#C0A8E0>Server Selector</#C0A8E0>.</#D4C0F0>"
 double_jump:
-  enabled: false
+  enabled: true
   forward: 1.2
   vertical: 0.8
   cooldown: 2.5
   launch_sound: minecraft:entity.breeze.wind_burst
   ready_sound: minecraft:block.amethyst_block.chime
-  hint:
-    en: "<#8B52B8>❖</#8B52B8> <#D4C0F0>The fog is light here. Press <#7EC8E3><key:key.jump></#7EC8E3> twice to leap where you look.</#D4C0F0>"
+  hint: "<#8B52B8>❖</#8B52B8> <#D4C0F0>The fog is light here. Press <#7EC8E3><key:key.jump></#7EC8E3> twice to leap where you look.</#D4C0F0>"

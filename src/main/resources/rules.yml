@@ -1,130 +1,34 @@
-# MysterriaLobby Server Rules Configuration
-# This file contains all server rules displayed by the /rules command
-# Supports MiniMessage formatting and multiple languages
-
+title: "<gradient:#C0A8E0:#7EC8E3>Mysterria Network Rules</gradient>"
+subtitle: "<#9370BB>Please read and follow every rule so everyone has a great time.</#9370BB>"
 rules:
-  en:
-    title: "<gradient:#ff6b6b:#ee5a52><bold>📋 Mysterria Network Rules</bold></gradient>"
-    subtitle: "<gray>Please read and follow all rules to ensure a great experience for everyone!</gray>"
-    
-    rules:
-      - title: "<gradient:#4CAF50:#45a049><bold>1. Respect All Players</bold></gradient>"
-        description:
-          - "<gray>• Be kind and respectful to all players"
-          - "<gray>• No harassment, bullying, or discrimination"
-          - "<gray>• Treat others as you would like to be treated"
-        
-      - title: "<gradient:#2196F3:#1976D2><bold>2. No Griefing or Stealing</bold></gradient>"
-        description:
-          - "<gray>• Do not destroy or modify other players' builds"
-          - "<gray>• Do not take items from other players without permission"
-          - "<gray>• Respect protected areas and claims"
-        
-      - title: "<gradient:#FF9800:#F57C00><bold>3. Keep Chat Clean</bold></gradient>"
-        description:
-          - "<gray>• No inappropriate language or content"
-          - "<gray>• No spamming or excessive caps"
-          - "<gray>• Use appropriate channels for different topics"
-        
-      - title: "<gradient:#9C27B0:#673AB7><bold>4. No Cheating or Exploiting</bold></gradient>"
-        description:
-          - "<gray>• No hacks, mods, or unfair advantages"
-          - "<gray>• No exploiting bugs or glitches"
-          - "<gray>• Report any issues you find to staff"
-        
-      - title: "<gradient:#f44336:#d32f2f><bold>5. Listen to Staff</bold></gradient>"
-        description:
-          - "<gray>• Follow all staff instructions"
-          - "<gray>• Report rule violations to moderators"
-          - "<gray>• Appeals can be made on our Discord"
-    
-    footer:
-      - ""
-      - "<gradient:#667eea:#764ba2>💬 <bold>Need Help?</bold> Join our Discord: <click:open_url:https://discord.gg/misterria><u>discord.gg/misterria</u></click></gradient>"
-      - "<gradient:#ff9a9e:#fecfef>🌐 <bold>Website:</bold> <click:open_url:https://mysterria.net><u>mysterria.net</u></click></gradient>"
-      - ""
-      - "<yellow>⚠️ Breaking these rules may result in warnings, mutes, kicks, or bans.</yellow>"
-      
-  ua:
-    title: "<gradient:#ff6b6b:#ee5a52><bold>📋 Правила сервера Mysterria</bold></gradient>"
-    subtitle: "<gray>Будь ласка, прочитайте та дотримуйтесь всіх правил для забезпечення чудового досвіду для всіх!</gray>"
-    
-    rules:
-      - title: "<gradient:#4CAF50:#45a049><bold>1. Поважайте всіх гравців</bold></gradient>"
-        description:
-          - "<gray>• Будьте добрими та поважними до всіх гравців"
-          - "<gray>• Без домагань, цькування або дискримінації"
-          - "<gray>• Ставтеся до інших так, як би ви хотіли, щоб ставилися до вас"
-        
-      - title: "<gradient:#2196F3:#1976D2><bold>2. Без грифінгу та крадіжок</bold></gradient>"
-        description:
-          - "<gray>• Не руйнуйте та не змінюйте споруди інших гравців"
-          - "<gray>• Не беріть речі у інших гравців без дозволу"
-          - "<gray>• Поважайте захищені зони та приватну власність"
-        
-      - title: "<gradient:#FF9800:#F57C00><bold>3. Тримайте чат чистим</bold></gradient>"
-        description:
-          - "<gray>• Без неприйнятної мови чи контенту"
-          - "<gray>• Без спаму або надмірного використання великих літер"
-          - "<gray>• Використовуйте відповідні канали для різних тем"
-        
-      - title: "<gradient:#9C27B0:#673AB7><bold>4. Без читів та експлойтів</bold></gradient>"
-        description:
-          - "<gray>• Без хаків, модів або нечесних переваг"
-          - "<gray>• Без використання багів або глітчів"
-          - "<gray>• Повідомляйте про проблеми персоналу"
-        
-      - title: "<gradient:#f44336:#d32f2f><bold>5. Слухайтесь персонал</bold></gradient>"
-        description:
-          - "<gray>• Виконуйте всі інструкції персоналу"
-          - "<gray>• Повідомляйте про порушення правил модераторам"
-          - "<gray>• Апеляції можна подати на нашому Discord"
-    
-    footer:
-      - ""
-      - "<gradient:#667eea:#764ba2>💬 <bold>Потрібна допомога?</bold> Приєднуйтесь до нашого Discord: <click:open_url:https://discord.gg/misterria><u>discord.gg/misterria</u></click></gradient>"
-      - "<gradient:#ff9a9e:#fecfef>🌐 <bold>Сайт:</bold> <click:open_url:https://mysterria.net><u>mysterria.net</u></click></gradient>"
-      - ""
-      - "<yellow>⚠️ Порушення цих правил може призвести до попереджень, заглушення, кіків або банів.</yellow>"
-      
-  es:
-    title: "<gradient:#ff6b6b:#ee5a52><bold>📋 Reglas del Servidor Mysterria</bold></gradient>"
-    subtitle: "<gray>¡Por favor lee y sigue todas las reglas para asegurar una gran experiencia para todos!</gray>"
-    
-    rules:
-      - title: "<gradient:#4CAF50:#45a049><bold>1. Respeta a Todos los Jugadores</bold></gradient>"
-        description:
-          - "<gray>• Sé amable y respetuoso con todos los jugadores"
-          - "<gray>• Sin acoso, bullying o discriminación"
-          - "<gray>• Trata a otros como te gustaría ser tratado"
-        
-      - title: "<gradient:#2196F3:#1976D2><bold>2. Sin Griefing o Robo</bold></gradient>"
-        description:
-          - "<gray>• No destruyas o modifiques las construcciones de otros jugadores"
-          - "<gray>• No tomes objetos de otros jugadores sin permiso"
-          - "<gray>• Respeta las áreas protegidas y reclamaciones"
-        
-      - title: "<gradient:#FF9800:#F57C00><bold>3. Mantén el Chat Limpio</bold></gradient>"
-        description:
-          - "<gray>• Sin lenguaje inapropiado o contenido"
-          - "<gray>• Sin spam o uso excesivo de mayúsculas"
-          - "<gray>• Usa canales apropiados para diferentes temas"
-        
-      - title: "<gradient:#9C27B0:#673AB7><bold>4. Sin Trampas o Exploits</bold></gradient>"
-        description:
-          - "<gray>• Sin hacks, mods o ventajas injustas"
-          - "<gray>• Sin explotar bugs o glitches"
-          - "<gray>• Reporta cualquier problema que encuentres al staff"
-        
-      - title: "<gradient:#f44336:#d32f2f><bold>5. Escucha al Staff</bold></gradient>"
-        description:
-          - "<gray>• Sigue todas las instrucciones del staff"
-          - "<gray>• Reporta violaciones de reglas a los moderadores"
-          - "<gray>• Las apelaciones se pueden hacer en nuestro Discord"
-    
-    footer:
-      - ""
-      - "<gradient:#667eea:#764ba2>💬 <bold>¿Necesitas Ayuda?</bold> Únete a nuestro Discord: <click:open_url:https://discord.gg/misterria><u>discord.gg/misterria</u></click></gradient>"
-      - "<gradient:#ff9a9e:#fecfef>🌐 <bold>Sitio Web:</bold> <click:open_url:https://mysterria.net><u>mysterria.net</u></click></gradient>"
-      - ""
-      - "<yellow>⚠️ Romper estas reglas puede resultar en advertencias, silenciamientos, kicks o bans.</yellow>"
+  - title: "<#C0A8E0>1. Respect All Players</#C0A8E0>"
+    description:
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Be kind and respectful to all players.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>No harassment, bullying, or discrimination.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Treat others as you would like to be treated.</#D4C0F0>"
+  - title: "<#C0A8E0>2. No Griefing or Stealing</#C0A8E0>"
+    description:
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Do not destroy or modify other players' builds.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Do not take items from other players without permission.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Respect protected areas and claims.</#D4C0F0>"
+  - title: "<#C0A8E0>3. Keep Chat Clean</#C0A8E0>"
+    description:
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>No inappropriate language or content.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>No spamming or excessive caps.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Use appropriate channels for different topics.</#D4C0F0>"
+  - title: "<#C0A8E0>4. No Cheating or Exploiting</#C0A8E0>"
+    description:
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>No hacks, mods, or unfair advantages.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>No exploiting bugs or glitches.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Report any issues you find to staff.</#D4C0F0>"
+  - title: "<#C0A8E0>5. Listen to Staff</#C0A8E0>"
+    description:
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Follow all staff instructions.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Report rule violations to moderators.</#D4C0F0>"
+      - "<#8B52B8>·</#8B52B8> <#D4C0F0>Appeals can be made on our Discord.</#D4C0F0>"
+footer:
+  - ""
+  - "<#8B52B8>❖</#8B52B8> <#C0A8E0>Need help?</#C0A8E0> <#D4C0F0>Join our Discord:</#D4C0F0> <click:open_url:https://discord.gg/mysterria><#7EC8E3><u>discord.gg/mysterria</u></#7EC8E3></click>"
+  - "<#8B52B8>❖</#8B52B8> <#C0A8E0>Website:</#C0A8E0> <click:open_url:https://mysterria.net><#7EC8E3><u>mysterria.net</u></#7EC8E3></click>"
+  - ""
+  - "<#FF8080>Breaking these rules may lead to warnings, mutes, kicks or bans.</#FF8080>"

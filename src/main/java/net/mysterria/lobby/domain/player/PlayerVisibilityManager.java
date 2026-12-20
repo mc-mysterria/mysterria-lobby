@@ -2,6 +2,7 @@ package net.mysterria.lobby.domain.player;
 
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.Text;
 import net.mysterria.lobby.util.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -46,12 +47,9 @@ public class PlayerVisibilityManager {
                 FileConfiguration defaultConfig = YamlConfiguration.loadConfiguration(configFile);
                 defaultConfig.set("cooldown", 3);
                 defaultConfig.set("item_slot", 8);
-                defaultConfig.set("messages.players_shown.en", "<gradient:#4CAF50:#45a049>👥 Players are now <green><bold>VISIBLE</bold></green></gradient>");
-                defaultConfig.set("messages.players_shown.ua", "<gradient:#4CAF50:#45a049>👥 Гравці тепер <green><bold>ВИДИМІ</bold></green></gradient>");
-                defaultConfig.set("messages.players_hidden.en", "<gradient:#f44336:#d32f2f>👻 Players are now <red><bold>HIDDEN</bold></red></gradient>");
-                defaultConfig.set("messages.players_hidden.ua", "<gradient:#f44336:#d32f2f>👻 Гравці тепер <red><bold>ПРИХОВАНІ</bold></red></gradient>");
-                defaultConfig.set("messages.cooldown.en", "<red>⏰ Please wait <yellow>{time}</yellow> seconds before using this again!</red>");
-                defaultConfig.set("messages.cooldown.ua", "<red>⏰ Зачекайте <yellow>{time}</yellow> секунд перед повторним використанням!</red>");
+                defaultConfig.set("messages.players_shown", "<gradient:#4CAF50:#45a049>👥 Players are now <green><bold>VISIBLE</bold></green></gradient>");
+                defaultConfig.set("messages.players_hidden", "<gradient:#f44336:#d32f2f>👻 Players are now <red><bold>HIDDEN</bold></red></gradient>");
+                defaultConfig.set("messages.cooldown", "<red>⏰ Please wait <yellow>{time}</yellow> seconds before using this again!</red>");
                 defaultConfig.save(configFile);
             } catch (IOException e) {
                 plugin.getLogger().severe("Failed to create player-visibility.yml: " + e.getMessage());
@@ -81,7 +79,7 @@ public class PlayerVisibilityManager {
         updateVisibilityItem(player);
         
         String messageKey = visible ? "messages.players_shown" : "messages.players_hidden";
-        String message = getLocalizedMessage(player, messageKey);
+        String message = config.getString(messageKey, "");
         player.sendMessage(miniMessage.deserialize(message));
         
         Sound sound = visible ? Sound.ENTITY_EXPERIENCE_ORB_PICKUP : Sound.BLOCK_GLASS_BREAK;
@@ -91,7 +89,7 @@ public class PlayerVisibilityManager {
     public boolean togglePlayerVisibility(Player player) {
         if (isOnCooldown(player)) {
             long remainingTime = getRemainingCooldown(player);
-            String message = getLocalizedMessage(player, "messages.cooldown")
+            String message = config.getString("messages.cooldown", "")
                     .replace("{time}", String.valueOf(remainingTime));
             player.sendMessage(miniMessage.deserialize(message));
             return false;
@@ -123,15 +121,17 @@ public class PlayerVisibilityManager {
         
         if (visible) {
             item = new ItemBuilder(Material.LIME_DYE)
-                    .localizedDisplayName(player, "player_hider.toggle_item.shown.name")
-                    .localizedLore(player, "player_hider.toggle_item.shown.lore")
+                    .displayName(Text.of(plugin.getConfig(), "player_hider.toggle_item.shown.name"))
+                    .lore(Text.list(plugin.getConfig(), "player_hider.toggle_item.shown.lore"))
                     .itemModel(plugin.getConfig().getString("player_hider.toggle_item.shown.item_model"))
+                    .tooltipStyle(plugin.getConfig().getString("player_hider.toggle_item.shown.tooltip_style"))
                     .build();
         } else {
             item = new ItemBuilder(Material.GRAY_DYE)
-                    .localizedDisplayName(player, "player_hider.toggle_item.hidden.name")
-                    .localizedLore(player, "player_hider.toggle_item.hidden.lore")
+                    .displayName(Text.of(plugin.getConfig(), "player_hider.toggle_item.hidden.name"))
+                    .lore(Text.list(plugin.getConfig(), "player_hider.toggle_item.hidden.lore"))
                     .itemModel(plugin.getConfig().getString("player_hider.toggle_item.hidden.item_model"))
+                    .tooltipStyle(plugin.getConfig().getString("player_hider.toggle_item.hidden.tooltip_style"))
                     .build();
         }
         
@@ -180,16 +180,7 @@ public class PlayerVisibilityManager {
     private void setCooldown(Player player) {
         cooldowns.put(player.getUniqueId(), System.currentTimeMillis());
     }
-    
-    private String getLocalizedMessage(Player player, String path) {
-        String lang = plugin.getLangManager().getPlayerLang(player);
-        String message = config.getString(path + "." + lang);
-        if (message == null) {
-            message = config.getString(path + ".en", "Missing message: " + path);
-        }
-        return message;
-    }
-    
+        
     public void onPlayerQuit(Player player) {
         cooldowns.remove(player.getUniqueId());
     }

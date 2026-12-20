@@ -6,7 +6,6 @@ import net.mysterria.lobby.commands.LobbyCommands;
 import net.mysterria.lobby.commands.RulesCommand;
 import net.mysterria.lobby.commands.ZonesCommand;
 import net.mysterria.lobby.config.ConfigManager;
-import net.mysterria.lobby.config.LangManager;
 import net.mysterria.lobby.domain.items.JoinItemManager;
 import net.mysterria.lobby.domain.player.PlayerVisibilityManager;
 import net.mysterria.lobby.domain.protection.WorldProtectionManager;
@@ -26,7 +25,6 @@ public final class MysterriaLobby extends JavaPlugin {
     private static MysterriaLobby instance;
 
     private ConfigManager configManager;
-    private LangManager langManager;
     private GuiManager guiManager;
     private TeleportManager teleportManager;
     private PlayerVisibilityManager playerVisibilityManager;
@@ -48,7 +46,6 @@ public final class MysterriaLobby extends JavaPlugin {
         saveDefaultConfig();
 
         this.configManager = new ConfigManager(this);
-        this.langManager = new LangManager(this);
         this.guiManager = new GuiManager(this);
         this.teleportManager = new TeleportManager(this);
         this.playerVisibilityManager = new PlayerVisibilityManager(this);
@@ -97,7 +94,6 @@ public final class MysterriaLobby extends JavaPlugin {
 
     public void reload() {
         configManager.reload();
-        langManager.reload();
         guiManager.reload();
         teleportManager.reload();
         playerVisibilityManager.reload();
@@ -113,7 +109,6 @@ public final class MysterriaLobby extends JavaPlugin {
     public static MysterriaLobby getInstance() { return instance; }
 
     public ConfigManager getConfigManager() { return configManager; }
-    public LangManager getLangManager() { return langManager; }
     public GuiManager getGuiManager() { return guiManager; }
     public TeleportManager getTeleportManager() { return teleportManager; }
     public PlayerVisibilityManager getPlayerVisibilityManager() { return playerVisibilityManager; }

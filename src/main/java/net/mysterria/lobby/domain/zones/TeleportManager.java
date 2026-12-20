@@ -5,6 +5,7 @@ import com.google.common.io.ByteStreams;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.title.Title;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.Text;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -193,7 +194,7 @@ public class TeleportManager {
 
     private void startTeleportCountdown(Player player, TeleportZone zone) {
         if (!zone.getPermission().isEmpty() && !player.hasPermission(zone.getPermission())) {
-            player.sendMessage(plugin.getLangManager().getLocalizedComponent(player, "teleport.no_permission"));
+            player.sendMessage(Text.of(plugin.getConfig(), "teleport.no_permission"));
             return;
         }
 
@@ -204,7 +205,7 @@ public class TeleportManager {
         player.addPotionEffect(slowFall);
         player.addPotionEffect(nausea);
 
-        player.sendMessage(plugin.getLangManager().getLocalizedComponent(player, "teleport.detected")
+        player.sendMessage(Text.of(plugin.getConfig(), "teleport.detected")
                 .replaceText(builder -> builder.match("%server%").replacement(zone.getServerName()))
                 .replaceText(builder -> builder.match("%delay%").replacement(String.valueOf(zone.getDelay()))));
 
@@ -232,7 +233,7 @@ public class TeleportManager {
     private void showCountdownEffects(Player player, int countdown, String serverName) {
         Title title = Title.title(
                 miniMessage.deserialize("<gradient:#ff6b6b:#ee5a52><bold>" + countdown + "</bold></gradient>"),
-                plugin.getLangManager().getLocalizedComponent(player, "teleport.subtitle")
+                Text.of(plugin.getConfig(), "teleport.subtitle")
                         .replaceText(builder -> builder.match("%server%").replacement(serverName)),
                 Title.Times.times(Duration.ZERO, Duration.ofSeconds(1), Duration.ZERO)
         );
@@ -252,7 +253,7 @@ public class TeleportManager {
         player.playSound(loc, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f);
 
         Title farewell = Title.title(
-                plugin.getLangManager().getLocalizedComponent(player, "teleport.title"),
+                Text.of(plugin.getConfig(), "teleport.title"),
                 miniMessage.deserialize("<gradient:#ff6b6b:#ee5a52><bold>\uD83D\uDC4B\uD83D\uDC4B\uD83D\uDC4B</bold></gradient>"),
                 Title.Times.times(Duration.ZERO, Duration.ofSeconds(2), Duration.ofSeconds(1))
         );

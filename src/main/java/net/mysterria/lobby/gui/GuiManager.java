@@ -6,6 +6,7 @@ import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Data;
 import net.kyori.adventure.text.Component;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.Text;
 import net.mysterria.lobby.domain.actions.ActionExecutor;
 import net.mysterria.lobby.util.SkullUtil;
 import org.bukkit.Material;
@@ -15,6 +16,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 
 import java.io.File;
 import java.util.*;
@@ -35,7 +37,7 @@ public class GuiManager {
     private void copyDefaults() {
         File guisFolder = new File(plugin.getDataFolder(), "guis");
         if (!guisFolder.exists()) guisFolder.mkdirs();
-        for (String name : List.of("server_info.yml", "server_selector.yml", "language_menu.yml")) {
+        for (String name : List.of("server_info.yml", "server_selector.yml")) {
             File target = new File(guisFolder, name);
             if (!target.exists()) {
                 try {
@@ -90,13 +92,18 @@ public class GuiManager {
             menuHistory.computeIfAbsent(player.getUniqueId(), k -> new ArrayDeque<>()).push(previousMenuId);
         }
 
-        Component title = def.getTitle(player);
+        Component title = def.getTitle();
         int rows = def.getRows();
 
         Gui gui = Gui.gui().title(title).rows(rows).disableAllInteractions().create();
 
+        Map<Integer, GuiItem> lower = new HashMap<>();
         for (ItemDefinition itemDef : def.getItems()) {
-            gui.setItem(itemDef.slots, buildGuiItem(player, itemDef, def, menuId));
+            GuiItem item = buildGuiItem(player, itemDef, def, menuId);
+            for (int slot : itemDef.slots) {
+                if (slot < rows * 9) gui.setItem(slot, item);
+                else lower.put(slot - rows * 9, item);
+            }
         }
 
         if (def.isFillEnabled()) {
@@ -109,11 +116,32 @@ public class GuiManager {
         }
 
         gui.open(player);
+        if (!lower.isEmpty()) coverInventory(player, gui, lower);
+    }
+
+    // A full window: the art also covers the player inventory, which in the lobby only ever holds the join items,
+    // so it is emptied while the menu is open and handed back on close. Lower slot 0 is the top inventory row,
+    // 27..35 the hotbar.
+    private void coverInventory(Player player, Gui gui, Map<Integer, GuiItem> lower) {
+        PlayerInventory inventory = player.getInventory();
+        inventory.clear();
+        lower.forEach((slot, item) -> inventory.setItem(slot < 27 ? slot + 9 : slot - 27, item.getItemStack()));
+        gui.setPlayerInventoryAction(event -> {
+            event.setCancelled(true);
+            int slot = event.getSlot();
+            GuiItem item = slot < 36 ? lower.get(slot < 9 ? slot + 27 : slot - 9) : null;
+            if (item != null) item.getAction().execute(event);
+        });
+        gui.setCloseGuiAction(event -> {
+            inventory.clear();
+            plugin.getJoinItemManager().giveJoinItems(player);
+            plugin.getPlayerVisibilityManager().updateVisibilityItem(player);
+        });
     }
 
     private GuiItem buildGuiItem(Player player, ItemDefinition itemDef, GuiDefinition def, String currentMenuId) {
-        Component displayName = def.getItemDisplayName(player, itemDef.id);
-        List<Component> lore = def.getItemLore(player, itemDef.id);
+        Component displayName = def.getItemDisplayName(itemDef.id);
+        List<Component> lore = def.getItemLore(itemDef.id);
 
         ItemStack item;
         if (itemDef.material == Material.PLAYER_HEAD && !itemDef.textureUrl.isEmpty()) {
@@ -126,6 +154,7 @@ public class GuiManager {
         if (itemDef.customModelData > 0) builder.model(itemDef.customModelData);
         ItemStack built = builder.build();
         if (!itemDef.itemModel.isEmpty()) built.editMeta(meta -> meta.setItemModel(NamespacedKey.fromString(itemDef.itemModel)));
+        if (!itemDef.tooltipStyle.isEmpty()) built.editMeta(meta -> meta.setTooltipStyle(NamespacedKey.fromString(itemDef.tooltipStyle)));
 
         List<String> actions = itemDef.actions;
         return new GuiItem(built, event -> {
@@ -160,13 +189,13 @@ public class GuiManager {
     // -- Definition types --
 
     private interface GuiDefinition {
-        Component getTitle(Player player);
+        Component getTitle();
         int getRows();
         boolean isFillEnabled();
         Material getFillMaterial();
         List<ItemDefinition> getItems();
-        Component getItemDisplayName(Player player, String itemId);
-        List<Component> getItemLore(Player player, String itemId);
+        Component getItemDisplayName(String itemId);
+        List<Component> getItemLore(String itemId);
     }
 
     private class FileGuiDefinition implements GuiDefinition {
@@ -178,8 +207,8 @@ public class GuiManager {
             this.config = config;
         }
 
-        @Override public Component getTitle(Player player) {
-            return plugin.getLangManager().getLocalizedComponent(player, config, "title");
+        @Override public Component getTitle() {
+            return Text.of(config, "title");
         }
 
         @Override public int getRows() { return config.getInt("rows", 3); }
@@ -196,12 +225,12 @@ public class GuiManager {
             return sec != null ? parseItems(sec) : List.of();
         }
 
-        @Override public Component getItemDisplayName(Player player, String itemId) {
-            return plugin.getLangManager().getLocalizedComponent(player, config, "items." + itemId + ".display_name");
+        @Override public Component getItemDisplayName(String itemId) {
+            return Text.of(config, "items." + itemId + ".display_name");
         }
 
-        @Override public List<Component> getItemLore(Player player, String itemId) {
-            return plugin.getLangManager().getLocalizedComponentList(player, config, "items." + itemId + ".lore");
+        @Override public List<Component> getItemLore(String itemId) {
+            return Text.list(config, "items." + itemId + ".lore");
         }
     }
 
@@ -214,8 +243,8 @@ public class GuiManager {
             this.section = section;
         }
 
-        @Override public Component getTitle(Player player) {
-            return plugin.getLangManager().getLocalizedComponent(player, "menus." + id + ".title");
+        @Override public Component getTitle() {
+            return Text.of(plugin.getConfig(), "menus." + id + ".title");
         }
 
         @Override public int getRows() { return section.getInt("rows", 1); }
@@ -227,12 +256,12 @@ public class GuiManager {
             return sec != null ? parseItems(sec) : List.of();
         }
 
-        @Override public Component getItemDisplayName(Player player, String itemId) {
-            return plugin.getLangManager().getLocalizedComponent(player, "menus." + id + ".items." + itemId + ".display_name");
+        @Override public Component getItemDisplayName(String itemId) {
+            return Text.of(plugin.getConfig(), "menus." + id + ".items." + itemId + ".display_name");
         }
 
-        @Override public List<Component> getItemLore(Player player, String itemId) {
-            return plugin.getLangManager().getLocalizedComponentList(player, "menus." + id + ".items." + itemId + ".lore");
+        @Override public List<Component> getItemLore(String itemId) {
+            return Text.list(plugin.getConfig(), "menus." + id + ".items." + itemId + ".lore");
         }
     }
 
@@ -253,6 +282,7 @@ public class GuiManager {
                     s.getInt("amount", 1),
                     s.getInt("custom_model_data", 0),
                     s.getString("item_model", ""),
+                    s.getString("tooltip_style", ""),
                     texture != null ? texture : "",
                     s.getStringList("actions")
             ));
@@ -268,6 +298,7 @@ public class GuiManager {
         private final int amount;
         private final int customModelData;
         private final String itemModel;
+        private final String tooltipStyle;
         private final String textureUrl;
         private final List<String> actions;
     }

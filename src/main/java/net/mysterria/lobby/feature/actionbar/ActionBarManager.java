@@ -44,7 +44,7 @@ public class ActionBarManager {
                 String path = messagePaths.get(currentIndex % messagePaths.size());
                 currentIndex++;
                 for (Player player : Bukkit.getOnlinePlayers()) {
-                    String text = plugin.getLangManager().getLocalizedString(player, path);
+                    String text = plugin.getConfig().getString(path, "");
                     text = applyPlaceholders(text, player);
                     player.sendActionBar(mm.deserialize(text));
                 }

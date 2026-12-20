@@ -2,6 +2,7 @@ package net.mysterria.lobby.listeners;
 
 import net.kyori.adventure.title.Title;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.Text;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
@@ -56,9 +57,7 @@ public class JoinListener implements Listener {
 
         // Welcome message
         if (plugin.getConfig().getBoolean("join.message.enabled", false)) {
-            String msg = plugin.getLangManager().getLocalizedString(player, "join.message");
-            msg = msg.replace("{player}", player.getName());
-            player.sendMessage(plugin.getLangManager().getMiniMessage().deserialize(msg));
+            player.sendMessage(Text.of(plugin.getConfig().getString("join.message.text", "").replace("{player}", player.getName())));
         }
 
         plugin.getBossBarManager().show(player);
@@ -74,16 +73,14 @@ public class JoinListener implements Listener {
         }
         plugin.getPlayerVisibilityManager().onPlayerQuit(player);
         plugin.getTeleportManager().onPlayerQuit(player);
-        plugin.getLangManager().onPlayerQuit(player);
         plugin.getBossBarManager().hide(player);
         plugin.getDoubleJumpManager().onPlayerQuit(player);
         plugin.getGuiManager().clearHistory(player);
     }
 
     private void showWelcomeTitle(Player player) {
-        var lang = plugin.getLangManager();
-        var title = lang.getLocalizedComponent(player, "join.title.title");
-        var subtitle = lang.getLocalizedComponent(player, "join.title.subtitle");
+        var title = Text.of(plugin.getConfig(), "join.title.title");
+        var subtitle = Text.of(plugin.getConfig(), "join.title.subtitle");
         int fadeIn = plugin.getConfig().getInt("join.title.fade_in", 10);
         int stay = plugin.getConfig().getInt("join.title.stay", 70);
         int fadeOut = plugin.getConfig().getInt("join.title.fade_out", 20);

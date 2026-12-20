@@ -7,7 +7,6 @@ import dev.rollczi.litecommands.annotations.execute.Execute;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
@@ -37,20 +36,8 @@ public class RulesCommand {
     @Execute
     @Description("Display server rules")
     public void showRules(@Context Player player) {
-        String playerLang = plugin.getLangManager().getPlayerLang(player);
-        
-        ConfigurationSection langSection = rulesConfig.getConfigurationSection("rules." + playerLang);
-        if (langSection == null) {
-            langSection = rulesConfig.getConfigurationSection("rules.en");
-        }
-        
-        if (langSection == null) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Rules configuration not found!</red>"));
-            return;
-        }
-        
-        String title = langSection.getString("title", "<red>Server Rules</red>");
-        String subtitle = langSection.getString("subtitle", "");
+        String title = rulesConfig.getString("title", "<red>Server Rules</red>");
+        String subtitle = rulesConfig.getString("subtitle", "");
         
         player.sendMessage(Component.empty());
         player.sendMessage(miniMessage.deserialize(title));
@@ -59,7 +46,7 @@ public class RulesCommand {
         }
         player.sendMessage(Component.empty());
         
-        List<?> rulesList = langSection.getList("rules");
+        List<?> rulesList = rulesConfig.getList("rules");
         if (rulesList != null) {
             for (Object ruleObj : rulesList) {
                 if (ruleObj instanceof java.util.LinkedHashMap) {
@@ -84,10 +71,10 @@ public class RulesCommand {
                 }
             }
         } else {
-            plugin.getLogger().warning("No rules list found for language: " + playerLang);
+            plugin.getLogger().warning("No rules list found in rules.yml");
         }
         
-        List<String> footer = langSection.getStringList("footer");
+        List<String> footer = rulesConfig.getStringList("footer");
         for (String line : footer) {
             player.sendMessage(miniMessage.deserialize(line));
         }
