@@ -77,7 +77,6 @@ messages:
 teleport:
   no_permission: "<#8B52B8>❖</#8B52B8> <#D4C0F0>That portal is beyond your authority.</#D4C0F0>"
   detected: "<#8B52B8>❖</#8B52B8> <#D4C0F0>The portal waves slow your fall. Travelling to <#C0A8E0>%server%</#C0A8E0> in <#7EC8E3>%delay%</#7EC8E3> seconds.</#D4C0F0>"
-  title: "<gradient:#C0A8E0:#7EC8E3>Travelling</gradient>"
   subtitle: "<#D4C0F0>Connecting to <#C0A8E0>%server%</#C0A8E0>...</#D4C0F0>"
   bounds_shown: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Showing the bounds of zone <#7EC8E3>%zone%</#7EC8E3> for 10 seconds.</#D4C0F0>"
   sea_enabled: "<#8B52B8>❖</#8B52B8> <#D4C0F0>Sea effect <#80FF80>enabled</#80FF80> for zone <#7EC8E3>%zone%</#7EC8E3>.</#D4C0F0>"

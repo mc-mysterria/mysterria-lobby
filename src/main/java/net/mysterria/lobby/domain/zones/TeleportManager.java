@@ -252,13 +252,6 @@ public class TeleportManager {
         player.getWorld().spawnParticle(Particle.END_ROD, loc, 15, 0.5, 1, 0.5, 0.1);
         player.playSound(loc, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f);
 
-        Title farewell = Title.title(
-                Text.of(plugin.getConfig(), "teleport.title"),
-                miniMessage.deserialize("<gradient:#ff6b6b:#ee5a52><bold>\uD83D\uDC4B\uD83D\uDC4B\uD83D\uDC4B</bold></gradient>"),
-                Title.Times.times(Duration.ZERO, Duration.ofSeconds(2), Duration.ofSeconds(1))
-        );
-        player.showTitle(farewell);
-
         ByteArrayDataOutput out = ByteStreams.newDataOutput();
         out.writeUTF("Connect");
         out.writeUTF(serverName);
