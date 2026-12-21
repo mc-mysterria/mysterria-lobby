@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 No test suite exists. The `.claude/settings.local.json` pre-allows `./gradlew build` without prompting.
 
-**Stack**: Java 25, Paper API 26.1.2 (Minecraft 1.21), Gradle with Shadow plugin.
+**Stack**: Java 25, Paper API 26.4, Gradle with Shadow plugin.
 
 **Key dependencies**:
 - `dev.triumphteam:triumph-gui` — inventory GUI framework
@@ -91,7 +91,7 @@ When adding new action types, update `ActionExecutor.executeAction()`.
 ### Feature Managers
 All features in `feature/` are independently enabled via config (`bossbar.enabled`, `action_bar.enabled`, etc.) and safe to leave disabled. Each has a `reload()` and `stop()` method.
 
-- **BossBarManager** — per-player `BossBar` instances (localized text per player)
+- **BossBarManager** — per-player `BossBar` instances
 - **ActionBarManager** — rotating action bar messages with `{online}/{max}/{player}` placeholders
 - **AnnouncementManager** — rotating chat broadcasts, interval in seconds
 - **DoubleJumpManager** + `DoubleJumpListener` — gives `allowFlight(true)` in lobby; `PlayerToggleFlightEvent` launches the player where they look (`double_jump.forward`, `vertical`). The XP bar shows the recharge (`cooldown` seconds, re-armed only on the ground) with a `ready_sound`; `hint` is sent once per join. Floodgate (Bedrock) players are skipped
