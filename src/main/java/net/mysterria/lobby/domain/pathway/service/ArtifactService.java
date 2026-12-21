@@ -104,12 +104,16 @@ public class ArtifactService {
         displays.put(pathway.getId(), world.spawn(at, ItemDisplay.class, display -> {
             display.setPersistent(false);
             display.setItemStack(pathways.uniqueness(pathway));
+            if (pathway.isArtifactUseFixed()) {
+                display.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
+            }
             display.setBillboard(Display.Billboard.FIXED);
             display.setBrightness(new Display.Brightness(15, 15));
             display.setViewRange(4f);
-            display.setTransformation(turned(angle));
+            display.setTransformation(turned(pathway, angle));
         }));
-        labels.put(pathway.getId(), world.spawn(at.clone().add(0, labelOffset, 0), TextDisplay.class, label -> {
+        double offset = Double.isNaN(pathway.getArtifactLabelOffset()) ? labelOffset : pathway.getArtifactLabelOffset();
+        labels.put(pathway.getId(), world.spawn(at.clone().add(0, offset, 0), TextDisplay.class, label -> {
             label.setPersistent(false);
             label.text(label(pathway));
             label.setBillboard(Display.Billboard.CENTER);
@@ -143,15 +147,19 @@ public class ArtifactService {
     private void spin() {
         angle = (angle + 90) % 360;
         displays.values().removeIf(display -> !display.isValid());
-        for (ItemDisplay display : displays.values()) {
+        for (Map.Entry<String, ItemDisplay> entry : displays.entrySet()) {
+            Pathway pathway = pathways.getPathways().get(entry.getKey());
+            if (pathway == null) continue;
+            ItemDisplay display = entry.getValue();
             display.setInterpolationDelay(0);
             display.setInterpolationDuration(spinTicks);
-            display.setTransformation(turned(angle));
+            display.setTransformation(turned(pathway, angle));
         }
     }
 
-    private Transformation turned(float degrees) {
+    private Transformation turned(Pathway pathway, float degrees) {
+        float s = pathway.getArtifactScale() > 0 ? pathway.getArtifactScale() : scale;
         return new Transformation(new Vector3f(), new Quaternionf().rotateY((float) Math.toRadians(degrees)),
-                new Vector3f(scale, scale, scale), new Quaternionf());
+                new Vector3f(s, s, s), new Quaternionf());
     }
 }

@@ -27,7 +27,7 @@ import java.util.Map;
 
 public class PathwayService {
 
-    private static final double ROW_X = -0.125, ROW_TOP = 0.14, ROW_STEP = 0.0405, ROW_W = 0.43, ROW_H = 0.036;
+    private static final double ROW_X = -0.125, ROW_TOP = 0.145, ROW_STEP = 0.037, ROW_W = 0.43, ROW_H = 0.033;
     private static final double CARD_X = 0.235, CARD_Y = -0.02, CARD_W = 0.21, CARD_H = 0.36;
     private static final double TITLE_Y = 0.215, CLOSE_Y = -0.225;
 
@@ -166,7 +166,9 @@ public class PathwayService {
         return new Pathway(id, section.getString("name", id), section.getString("color", "#FFFFFF"), section.getString("theme", ""),
                 model, section.getString("characteristic-texture", ""),
                 new Vector(at.getDouble("x"), at.getDouble("y"), at.getDouble("z")), new ArrayList<>(sequences),
-                section.getString("holder", ""), (float) section.getDouble("preview-scale", 0));
+                section.getString("holder", ""), (float) section.getDouble("preview-scale", 0),
+                (float) section.getDouble("artifact-scale", 0), section.getBoolean("artifact-use-fixed", false),
+                section.contains("artifact-label-offset") ? section.getDouble("artifact-label-offset") : Double.NaN);
     }
 
     private YamlConfiguration load(String name) {

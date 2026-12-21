@@ -27,6 +27,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.EquipmentSlotGroup;
@@ -261,7 +262,7 @@ public class WorldScreen {
     }
 
     private void freeze(boolean on) {
-        for (Attribute attribute : new Attribute[]{Attribute.MOVEMENT_SPEED, Attribute.FLYING_SPEED, Attribute.JUMP_STRENGTH}) {
+        for (Attribute attribute : new Attribute[]{Attribute.MOVEMENT_SPEED, Attribute.FLYING_SPEED, Attribute.JUMP_STRENGTH, Attribute.GRAVITY}) {
             AttributeInstance instance = player.getAttribute(attribute);
             if (instance == null) continue;
             instance.removeModifier(freezeKey);
@@ -269,6 +270,10 @@ public class WorldScreen {
                 instance.addTransientModifier(new AttributeModifier(freezeKey, -1,
                         AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.ANY));
             }
+        }
+        if (on) {
+            player.setVelocity(new Vector(0, 0, 0));
+            player.setFallDistance(0f);
         }
     }
 
@@ -280,8 +285,6 @@ public class WorldScreen {
         frame.add(style.screenPiece != null
                 ? spawnRect(style.screenPiece, style.glassX, style.glassY, 0.002, style.glassW, style.glassH, 0xFFFFFF)
                 : spawnRect(null, style.glassX, style.glassY, 0.002, style.glassW, style.glassH, style.glass));
-        cursor = spawnRect(style.cursorPiece, 0, 0, 0.012, 0, 0, style.cursorPiece != null ? 0xFFFFFF : style.cursor);
-        frame.add(cursor);
         player.playSound(player, Sound.BLOCK_NOTE_BLOCK_HAT, 0.5f, 1.6f);
     }
 
@@ -451,12 +454,14 @@ public class WorldScreen {
     }
 
     private boolean holdStill() {
+        player.setFallDistance(0f);
         double moved = player.getLocation().distance(feet);
         if (moved <= HOLD) return true;
         if (moved > style.maxDrift) return false;
         Location back = feet.clone();
         back.setYaw(player.getLocation().getYaw());
         back.setPitch(player.getLocation().getPitch());
+        player.setVelocity(new Vector(0, 0, 0));
         player.teleport(back);
         return true;
     }
@@ -474,7 +479,6 @@ public class WorldScreen {
             py = rel.dot(up);
         }
         boolean onScreen = Math.abs(px) <= style.width / 2 && Math.abs(py) <= style.height / 2;
-        moveCursor(onScreen ? px : Double.NaN, py);
         String now = null;
         if (onScreen) {
             for (Button b : buttons.values()) {
@@ -644,7 +648,18 @@ public class WorldScreen {
 
         @EventHandler
         public void onDrop(PlayerDropItemEvent event) {
-            if (of(event.getPlayer()) != null) event.setCancelled(true);
+            WorldScreen s = of(event.getPlayer());
+            if (s == null) return;
+            event.setCancelled(true);
+            s.close(true);
+        }
+
+        @EventHandler
+        public void onSwapHand(PlayerSwapHandItemsEvent event) {
+            WorldScreen s = of(event.getPlayer());
+            if (s == null) return;
+            event.setCancelled(true);
+            s.close(true);
         }
 
         @EventHandler
