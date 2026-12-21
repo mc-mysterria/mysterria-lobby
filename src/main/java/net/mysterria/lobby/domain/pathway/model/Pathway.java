@@ -21,6 +21,9 @@ public class Pathway {
     private final List<String> sequences;
     private final String holder;
     private final float previewScale;
+    private final float artifactScale;
+    private final boolean artifactUseFixed;
+    private final double artifactLabelOffset;
 
     public String sequence(int number) {
         return sequences.get(9 - number);
