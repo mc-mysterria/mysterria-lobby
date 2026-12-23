@@ -1,5 +1,6 @@
 package net.mysterria.lobby.listeners;
 
+import io.papermc.paper.event.player.AsyncPlayerSpawnLocationEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import net.mysterria.lobby.MysterriaLobby;
@@ -25,6 +26,15 @@ public class JoinListener implements Listener {
 
     public JoinListener(MysterriaLobby plugin) {
         this.plugin = plugin;
+    }
+
+    // loads the spawn's chunks before the join, so the teleport in it never waits for the disk
+    @EventHandler
+    public void onSpawnLocation(AsyncPlayerSpawnLocationEvent event) {
+        Location spawn = plugin.getSpawnManager().getSpawnLocation();
+        if (spawn != null && spawn.isWorldLoaded() && plugin.getConfigManager().isTeleportToSpawn()) {
+            event.setSpawnLocation(spawn);
+        }
     }
 
     @EventHandler

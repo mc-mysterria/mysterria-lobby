@@ -19,7 +19,6 @@ import org.bukkit.util.Vector;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -76,6 +75,10 @@ public class PathwayService {
 
     public void saveArtifact(Pathway pathway, Vector at) {
         pathway.setArtifact(at);
+        plugin.saveLater(() -> writeArtifact(pathway, at));
+    }
+
+    private void writeArtifact(Pathway pathway, Vector at) {
         File file = new File(plugin.getDataFolder(), "pathways.yml");
         YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
         String path = "pathways." + pathway.getId() + ".artifact.";
@@ -85,7 +88,7 @@ public class PathwayService {
         try {
             config.save(file);
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            plugin.getLogger().severe("Could not save the " + pathway.getName() + " Uniqueness to pathways.yml: " + e.getMessage());
         }
     }
 

@@ -9,13 +9,14 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 
 public class SpawnManager {
 
     private final MysterriaLobby plugin;
     private File spawnFile;
     private FileConfiguration spawnConfig;
-    private Location spawnLocation;
+    private volatile Location spawnLocation;
 
     public SpawnManager(MysterriaLobby plugin) {
         this.plugin = plugin;
@@ -63,11 +64,14 @@ public class SpawnManager {
         spawnConfig.set("spawn.yaw", location.getYaw());
         spawnConfig.set("spawn.pitch", location.getPitch());
 
-        try {
-            spawnConfig.save(spawnFile);
-        } catch (IOException e) {
-            plugin.getLogger().severe("Could not save spawn location: " + e.getMessage());
-        }
+        String text = spawnConfig.saveToString();
+        plugin.saveLater(() -> {
+            try {
+                Files.writeString(spawnFile.toPath(), text);
+            } catch (IOException e) {
+                plugin.getLogger().severe("Could not save spawn location: " + e.getMessage());
+            }
+        });
     }
 
     public Location getSpawnLocation() {

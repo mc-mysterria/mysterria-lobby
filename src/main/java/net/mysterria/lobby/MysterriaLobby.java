@@ -25,6 +25,10 @@ import net.mysterria.lobby.util.screen.WorldScreen;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
 public final class MysterriaLobby extends JavaPlugin {
 
     private static MysterriaLobby instance;
@@ -46,6 +50,7 @@ public final class MysterriaLobby extends JavaPlugin {
     private DoubleJumpManager doubleJumpManager;
 
     private LiteCommands<CommandSender> liteCommands;
+    private final ExecutorService fileWriter = Executors.newSingleThreadExecutor();
 
     @Override
     public void onEnable() {
@@ -84,7 +89,18 @@ public final class MysterriaLobby extends JavaPlugin {
         if (announcementManager != null) announcementManager.stop();
         if (bossBarManager != null) bossBarManager.stop();
         if (doubleJumpManager != null) doubleJumpManager.stop();
+        fileWriter.shutdown();
+        try {
+            if (!fileWriter.awaitTermination(10, TimeUnit.SECONDS)) getLogger().severe("A file save did not finish in 10 s");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         getLogger().info("MysterriaLobby has been disabled!");
+    }
+
+    /** Runs a file save away from the server thread, in the order the saves were asked for. */
+    public void saveLater(Runnable save) {
+        fileWriter.execute(save);
     }
 
     private void setupCommands() {
