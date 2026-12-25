@@ -5,6 +5,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.ShadowColor;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -27,7 +28,7 @@ public enum ChatKind {
     private final int textColor;
 
     public void send(CommandSender to, String label, Component text) {
-        to.sendMessage(to instanceof Player ? line(label, text) : text);
+        if (!PlainTextComponentSerializer.plainText().serialize(text).isBlank()) to.sendMessage(to instanceof Player ? line(label, text) : text);
     }
 
     public void send(CommandSender to, String label, String miniMessage) {
