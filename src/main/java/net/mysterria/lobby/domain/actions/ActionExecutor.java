@@ -1,15 +1,14 @@
 package net.mysterria.lobby.domain.actions;
 
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
+import net.mysterria.lobby.util.Text;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.util.List;
 
 public class ActionExecutor {
-
-    private static final MiniMessage miniMessage = MiniMessage.miniMessage();
 
     public static void executeActions(Player player, List<String> actions) {
         if (actions == null || actions.isEmpty()) return;
@@ -60,7 +59,7 @@ public class ActionExecutor {
     }
 
     private static void sendMessage(Player player, String message) {
-        player.sendMessage(miniMessage.deserialize(MysterriaLobby.getInstance().getConfig().getString(message, "")));
+        ChatKind.INFO.send(player, ChatKind.LOBBY, Text.of(MysterriaLobby.getInstance().getConfig(), message));
     }
 
     private static void playSound(Player player, String soundData) {

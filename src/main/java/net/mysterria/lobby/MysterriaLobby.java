@@ -2,6 +2,9 @@ package net.mysterria.lobby;
 
 import dev.rollczi.litecommands.LiteCommands;
 import dev.rollczi.litecommands.bukkit.LiteBukkitFactory;
+import dev.rollczi.litecommands.bukkit.LiteBukkitMessages;
+import dev.rollczi.litecommands.message.LiteMessages;
+import net.kyori.adventure.text.Component;
 import net.mysterria.lobby.commands.ArtifactCommand;
 import net.mysterria.lobby.commands.LobbyCommands;
 import net.mysterria.lobby.commands.RulesCommand;
@@ -21,6 +24,7 @@ import net.mysterria.lobby.feature.bossbar.BossBarManager;
 import net.mysterria.lobby.feature.doublejump.DoubleJumpManager;
 import net.mysterria.lobby.gui.GuiManager;
 import net.mysterria.lobby.listeners.*;
+import net.mysterria.lobby.util.ChatKind;
 import net.mysterria.lobby.util.screen.WorldScreen;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -106,6 +110,10 @@ public final class MysterriaLobby extends JavaPlugin {
     private void setupCommands() {
         this.liteCommands = LiteBukkitFactory.builder("mysterria-lobby", this)
                 .commands(new LobbyCommands(this), new ArtifactCommand(this), new ZonesCommand(this), rulesCommand)
+                .message(LiteMessages.MISSING_PERMISSIONS, "This command is for staff.")
+                .message(LiteBukkitMessages.PLAYER_NOT_FOUND, name -> name + " is not online.")
+                .invalidUsage((invocation, usage, chain) -> chain.resolve(invocation, "Use " + String.join(" or ", usage.getSchematic().all())))
+                .result(String.class, (invocation, text, chain) -> ChatKind.WARNING.send(invocation.sender(), ChatKind.LOBBY, Component.text(text)))
                 .build();
     }
 

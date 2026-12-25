@@ -6,8 +6,9 @@ import dev.rollczi.litecommands.annotations.context.Context;
 import dev.rollczi.litecommands.annotations.description.Description;
 import dev.rollczi.litecommands.annotations.execute.Execute;
 import dev.rollczi.litecommands.annotations.permission.Permission;
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.Component;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
 import net.mysterria.lobby.util.Text;
 import net.mysterria.lobby.domain.zones.TeleportZone;
 import org.bukkit.Color;
@@ -27,7 +28,6 @@ import java.util.UUID;
 public class ZonesCommand {
 
     private final MysterriaLobby plugin;
-    private final MiniMessage miniMessage = MiniMessage.miniMessage();
     private final Map<UUID, Location> firstPositions = new HashMap<>();
     private final Set<UUID> debugPlayers = new HashSet<>();
     private final Map<UUID, BukkitRunnable> debugTasks = new HashMap<>();
@@ -42,7 +42,7 @@ public class ZonesCommand {
         Location loc = player.getLocation();
         firstPositions.put(player.getUniqueId(), loc);
 
-        player.sendMessage(miniMessage.deserialize("<gradient:#4CAF50:#45a049>✅ First position set: <white>" + String.format("%.1f, %.1f, %.1f", loc.getX(), loc.getY(), loc.getZ()) + "</white> in world <yellow>" + loc.getWorld().getName() + "</yellow></gradient>"));
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "First position set: <#7EC8E3>" + String.format("%.1f, %.1f, %.1f", loc.getX(), loc.getY(), loc.getZ()) + "</#7EC8E3> in world <#7EC8E3>" + loc.getWorld().getName() + "</#7EC8E3>");
     }
 
     @Execute(name = "pos2")
@@ -52,19 +52,19 @@ public class ZonesCommand {
         Location pos1 = firstPositions.get(player.getUniqueId());
 
         if (pos1 == null) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Please set the first position with <yellow>/tpzone pos1</yellow> first!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Please set the first position with <#7EC8E3>/tpzone pos1</#7EC8E3> first.");
             return;
         }
 
         if (!pos1.getWorld().equals(loc.getWorld())) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Both positions must be in the same world!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Both positions must be in the same world.");
             return;
         }
 
-        player.sendMessage(miniMessage.deserialize("<gradient:#4CAF50:#45a049>✅ Second position set: <white>" + String.format("%.1f, %.1f, %.1f", loc.getX(), loc.getY(), loc.getZ()) + "</white></gradient>"));
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "Second position set: <#7EC8E3>" + String.format("%.1f, %.1f, %.1f", loc.getX(), loc.getY(), loc.getZ()) + "</#7EC8E3>");
 
         double volume = Math.abs((pos1.getX() - loc.getX()) * (pos1.getY() - loc.getY()) * (pos1.getZ() - loc.getZ()));
-        player.sendMessage(miniMessage.deserialize("<gray>Zone volume: <yellow>" + String.format("%.1f", volume) + "</yellow> blocks³</gray>"));
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "Zone volume: <#7EC8E3>" + String.format("%.1f", volume) + "</#7EC8E3> blocks³");
     }
 
     @Execute(name = "create")
@@ -73,33 +73,28 @@ public class ZonesCommand {
 
         Location pos1 = firstPositions.get(player.getUniqueId());
         if (pos1 == null) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Please set both positions first using <yellow>/tpzone pos1</yellow> and <yellow>/tpzone pos2</yellow>!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Please set both positions first using <#7EC8E3>/tpzone pos1</#7EC8E3> and <#7EC8E3>/tpzone pos2</#7EC8E3>.");
             return;
         }
 
         Location pos2 = player.getLocation();
 
         if (plugin.getTeleportManager().hasZone(id)) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ A teleport zone with ID '<yellow>" + id + "</yellow>' already exists!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "A zone called <#7EC8E3>" + id + "</#7EC8E3> already exists.");
             return;
         }
 
         try {
             if (!plugin.getTeleportManager().tryCreateZone(id, serverName, pos1, pos2, delay, permission)) {
-                player.sendMessage(miniMessage.deserialize("<red>❌ Failed to save teleport zone '<yellow>" + id + "</yellow>'!</red>"));
+                ChatKind.WARNING.send(player, ChatKind.PORTAL, "Failed to save zone <#7EC8E3>" + id + "</#7EC8E3>.");
                 return;
             }
             firstPositions.remove(player.getUniqueId());
 
-            player.sendMessage(miniMessage.deserialize("<gradient:#00d4ff:#0099cc>🎉 Teleport zone '<white>" + id + "</white>' created successfully!</gradient>"));
-            player.sendMessage(miniMessage.deserialize("<gray>→ Server: <yellow>" + serverName + "</yellow></gray>"));
-            player.sendMessage(miniMessage.deserialize("<gray>→ Delay: <yellow>" + delay + "</yellow> seconds</gray>"));
-            if (!permission.isEmpty()) {
-                player.sendMessage(miniMessage.deserialize("<gray>→ Permission: <yellow>" + permission + "</yellow></gray>"));
-            }
-
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "<#7EC8E3>" + id + "</#7EC8E3> now leads to <#7EC8E3>" + serverName + "</#7EC8E3> after <#7EC8E3>" + delay + "</#7EC8E3> seconds"
+                    + (permission.isEmpty() ? "." : ", only with <#7EC8E3>" + permission + "</#7EC8E3>."));
         } catch (Exception e) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Failed to create teleport zone: " + e.getMessage() + "</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, Component.text("The zone could not be made: " + e.getMessage()));
         }
     }
 
@@ -107,14 +102,14 @@ public class ZonesCommand {
     @Description("Delete a teleport zone")
     public void delete(@Context Player player, @Arg String id) {
         if (!plugin.getTeleportManager().hasZone(id)) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Teleport zone '<yellow>" + id + "</yellow>' not found!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Zone <#7EC8E3>" + id + "</#7EC8E3> not found.");
             return;
         }
 
         if (plugin.getTeleportManager().deleteZone(id)) {
-            player.sendMessage(miniMessage.deserialize("<gradient:#ff6b6b:#ee5a52>🗑️ Teleport zone '<white>" + id + "</white>' deleted successfully!</gradient>"));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "Zone <#7EC8E3>" + id + "</#7EC8E3> deleted.");
         } else {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Failed to delete teleport zone '<yellow>" + id + "</yellow>'!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Failed to delete zone <#7EC8E3>" + id + "</#7EC8E3>.");
         }
     }
 
@@ -124,14 +119,14 @@ public class ZonesCommand {
         var zones = plugin.getTeleportManager().getZones();
 
         if (zones.isEmpty()) {
-            player.sendMessage(miniMessage.deserialize("<yellow>📋 No teleport zones configured.</yellow>"));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "No portals are set up.");
             return;
         }
 
-        player.sendMessage(miniMessage.deserialize("<gradient:#667eea:#764ba2><bold>📋 Teleport Zones (" + zones.size() + ")</bold></gradient>"));
+        ChatKind.INFO.send(player, ChatKind.PORTAL, zones.size() + " zones:");
 
         for (TeleportZone zone : zones) {
-            player.sendMessage(miniMessage.deserialize("<gray>• <white>" + zone.getId() + "</white> → <yellow>" + zone.getServerName() + "</yellow> " + "<gray>(<yellow>" + zone.getDelay() + "</yellow>s delay)</gray>"));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "<#7EC8E3>" + zone.getId() + "</#7EC8E3> leads to <#7EC8E3>" + zone.getServerName() + "</#7EC8E3> after <#7EC8E3>" + zone.getDelay() + "</#7EC8E3> seconds");
         }
     }
 
@@ -140,17 +135,17 @@ public class ZonesCommand {
     public void info(@Context Player player, @Arg String id) {
         TeleportZone zone = plugin.getTeleportManager().getZone(id);
         if (zone == null) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Teleport zone '<yellow>" + id + "</yellow>' not found!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Zone <#7EC8E3>" + id + "</#7EC8E3> not found.");
             return;
         }
 
-        player.sendMessage(miniMessage.deserialize("<gradient:#667eea:#764ba2><bold>📋 Zone Info: " + zone.getId() + "</bold></gradient>"));
-        player.sendMessage(miniMessage.deserialize("<gray>→ Server: <yellow>" + zone.getServerName() + "</yellow></gray>"));
-        player.sendMessage(miniMessage.deserialize("<gray>→ World: <yellow>" + zone.getWorld().getName() + "</yellow></gray>"));
-        player.sendMessage(miniMessage.deserialize("<gray>→ Region: <yellow>" + String.format("%.1f,%.1f,%.1f", zone.getMinX(), zone.getMinY(), zone.getMinZ()) + "</yellow> to <yellow>" + String.format("%.1f,%.1f,%.1f", zone.getMaxX(), zone.getMaxY(), zone.getMaxZ()) + "</yellow></gray>"));
-        player.sendMessage(miniMessage.deserialize("<gray>→ Delay: <yellow>" + zone.getDelay() + "</yellow> seconds</gray>"));
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "Zone <#7EC8E3>" + zone.getId() + "</#7EC8E3>");
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "Server: <#7EC8E3>" + zone.getServerName() + "</#7EC8E3>");
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "World: <#7EC8E3>" + zone.getWorld().getName() + "</#7EC8E3>");
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "Region: <#7EC8E3>" + String.format("%.1f,%.1f,%.1f", zone.getMinX(), zone.getMinY(), zone.getMinZ()) + "</#7EC8E3> to <#7EC8E3>" + String.format("%.1f,%.1f,%.1f", zone.getMaxX(), zone.getMaxY(), zone.getMaxZ()) + "</#7EC8E3>");
+        ChatKind.INFO.send(player, ChatKind.PORTAL, "Delay: <#7EC8E3>" + zone.getDelay() + "</#7EC8E3> seconds");
         if (!zone.getPermission().isEmpty()) {
-            player.sendMessage(miniMessage.deserialize("<gray>→ Permission: <yellow>" + zone.getPermission() + "</yellow></gray>"));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "Permission: <#7EC8E3>" + zone.getPermission() + "</#7EC8E3>");
         }
     }
 
@@ -165,18 +160,18 @@ public class ZonesCommand {
     public void showBounds(@Context Player player, @Arg String id) {
         TeleportZone zone = plugin.getTeleportManager().getZone(id);
         if (zone == null) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Teleport zone '<yellow>" + id + "</yellow>' not found!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Zone <#7EC8E3>" + id + "</#7EC8E3> not found.");
             return;
         }
 
         if (!zone.getWorld().equals(player.getWorld())) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Zone is in world '<yellow>" + zone.getWorld().getName() + "</yellow>' but you are in '<yellow>" + player.getWorld().getName() + "</yellow>'!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Zone is in world <#7EC8E3>" + zone.getWorld().getName() + "</#7EC8E3> but you are in <#7EC8E3>" + player.getWorld().getName() + "</#7EC8E3>.");
             return;
         }
 
         showZoneBoundaries(player, zone, 10);
 
-        player.sendMessage(Text.of(plugin.getConfig(), "teleport.bounds_shown").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
+        ChatKind.INFO.send(player, ChatKind.PORTAL, Text.of(plugin.getConfig(), "teleport.bounds_shown").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
     }
 
     @Execute(name = "togglesea")
@@ -184,16 +179,16 @@ public class ZonesCommand {
     public void toggleSea(@Context Player player, @Arg String id) {
         TeleportZone zone = plugin.getTeleportManager().getZone(id);
         if (zone == null) {
-            player.sendMessage(miniMessage.deserialize("<red>❌ Teleport zone '<yellow>" + id + "</yellow>' not found!</red>"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, "Zone <#7EC8E3>" + id + "</#7EC8E3> not found.");
             return;
         }
 
         boolean isEnabled = plugin.getTeleportManager().toggleSeaEffect(zone.getId());
 
         if (isEnabled) {
-            player.sendMessage(Text.of(plugin.getConfig(), "teleport.sea_enabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, Text.of(plugin.getConfig(), "teleport.sea_enabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
         } else {
-            player.sendMessage(Text.of(plugin.getConfig(), "teleport.sea_disabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, Text.of(plugin.getConfig(), "teleport.sea_disabled").replaceText(builder -> builder.match("%zone%").replacement(zone.getId())));
         }
     }
 
@@ -205,7 +200,7 @@ public class ZonesCommand {
             debugPlayers.remove(uuid);
             BukkitRunnable task = debugTasks.remove(uuid);
             if (task != null) task.cancel();
-            player.sendMessage(miniMessage.deserialize("<yellow>🔍 Zone debug visualization <red>disabled</red>."));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "Zone debug visualization <#FF8080>disabled</#FF8080>.");
         } else {
             debugPlayers.add(uuid);
             BukkitRunnable task = new BukkitRunnable() {
@@ -226,7 +221,7 @@ public class ZonesCommand {
             };
             task.runTaskTimer(plugin, 0L, 4L);
             debugTasks.put(uuid, task);
-            player.sendMessage(miniMessage.deserialize("<green>🔍 Zone debug visualization <green>enabled</green>. Run <yellow>/tpzone debug</yellow> again to disable."));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "Zone debug visualization <#80FF80>enabled</#80FF80>. Run <#7EC8E3>/tpzone debug</#7EC8E3> again to disable.");
         }
     }
 
@@ -235,9 +230,9 @@ public class ZonesCommand {
     public void bypass(@Context Player player) {
         boolean isBypassing = plugin.getTeleportManager().toggleBypass(player.getUniqueId());
         if (isBypassing) {
-            player.sendMessage(miniMessage.deserialize("<yellow>⚠️ Teleport bypass <green>enabled</green>. Entering zones will show info but not teleport you."));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "Teleport bypass <#80FF80>enabled</#80FF80>. Entering zones will show info but not teleport you.");
         } else {
-            player.sendMessage(miniMessage.deserialize("<yellow>⚠️ Teleport bypass <red>disabled</red>. Zones will teleport normally."));
+            ChatKind.INFO.send(player, ChatKind.PORTAL, "Teleport bypass <#FF8080>disabled</#FF8080>. Zones will teleport normally.");
         }
     }
 

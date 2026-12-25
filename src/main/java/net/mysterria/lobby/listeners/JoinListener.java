@@ -1,9 +1,9 @@
 package net.mysterria.lobby.listeners;
 
 import io.papermc.paper.event.player.AsyncPlayerSpawnLocationEvent;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
 import net.mysterria.lobby.util.Text;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
@@ -40,7 +40,8 @@ public class JoinListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        event.joinMessage(broadcast("join.broadcast", player));
+        event.joinMessage(null);
+        broadcast("join.broadcast", player);
         resetMovement(player);
 
         if (plugin.getConfigManager().isHealOnJoin()) {
@@ -72,7 +73,7 @@ public class JoinListener implements Listener {
 
         // Welcome message
         if (plugin.getConfig().getBoolean("join.message.enabled", false)) {
-            player.sendMessage(Text.of(plugin.getConfig().getString("join.message.text", "").replace("{player}", player.getName())));
+            ChatKind.INFO.send(player, ChatKind.LOBBY, plugin.getConfig().getString("join.message.text", "").replace("{player}", player.getName()));
         }
 
         plugin.getBossBarManager().show(player);
@@ -82,7 +83,8 @@ public class JoinListener implements Listener {
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        event.quitMessage(broadcast("quit.broadcast", player));
+        event.quitMessage(null);
+        broadcast("quit.broadcast", player);
         if (plugin.getConfigManager().isAllowFlight()) {
             player.setAllowFlight(false);
             player.setFlying(false);
@@ -103,9 +105,9 @@ public class JoinListener implements Listener {
         if (speed != null) speed.setBaseValue(0.1);
     }
 
-    private Component broadcast(String path, Player player) {
+    private void broadcast(String path, Player player) {
         String text = plugin.getConfig().getString(path, "");
-        return text.isBlank() ? null : Text.of(text.replace("{player}", player.getName()));
+        if (!text.isBlank()) ChatKind.INFO.broadcast(ChatKind.LOBBY, Text.of(text.replace("{player}", player.getName())));
     }
 
     private void showWelcomeTitle(Player player) {

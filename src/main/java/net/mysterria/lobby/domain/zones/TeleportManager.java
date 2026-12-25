@@ -5,6 +5,7 @@ import com.google.common.io.ByteStreams;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.title.Title;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
 import net.mysterria.lobby.util.Text;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
@@ -211,9 +212,8 @@ public class TeleportManager {
         if (newZone != null && !newZone.getId().equals(currentZone)) {
             playerZones.put(player.getUniqueId(), newZone.getId());
             if (bypassPlayers.contains(player.getUniqueId())) {
-                player.sendMessage(miniMessage.deserialize(
-                    "<yellow>[Debug] Entered zone <white>" + newZone.getId() + "</white> → <aqua>" +
-                    newZone.getServerName() + "</aqua> <gray>(" + newZone.getDelay() + "s delay)</gray>"));
+                ChatKind.INFO.send(player, ChatKind.PORTAL, "<#7EC8E3>" + newZone.getId() + "</#7EC8E3> would take you to <#7EC8E3>"
+                        + newZone.getServerName() + "</#7EC8E3> after <#7EC8E3>" + newZone.getDelay() + "</#7EC8E3> seconds.");
             } else {
                 startTeleportCountdown(player, newZone);
             }
@@ -224,7 +224,7 @@ public class TeleportManager {
 
     private void startTeleportCountdown(Player player, TeleportZone zone) {
         if (!zone.getPermission().isEmpty() && !player.hasPermission(zone.getPermission())) {
-            player.sendMessage(Text.of(plugin.getConfig(), "teleport.no_permission"));
+            ChatKind.WARNING.send(player, ChatKind.PORTAL, Text.of(plugin.getConfig(), "teleport.no_permission"));
             return;
         }
 
@@ -235,7 +235,7 @@ public class TeleportManager {
         player.addPotionEffect(slowFall);
         player.addPotionEffect(nausea);
 
-        player.sendMessage(Text.of(plugin.getConfig(), "teleport.detected")
+        ChatKind.INFO.send(player, ChatKind.PORTAL, Text.of(plugin.getConfig(), "teleport.detected")
                 .replaceText(builder -> builder.match("%server%").replacement(zone.getServerName()))
                 .replaceText(builder -> builder.match("%delay%").replacement(String.valueOf(zone.getDelay()))));
 

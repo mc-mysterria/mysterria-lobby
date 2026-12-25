@@ -1,7 +1,8 @@
 package net.mysterria.lobby.feature.announcement;
 
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
+import net.mysterria.lobby.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -14,7 +15,6 @@ import java.util.List;
 public class AnnouncementManager {
 
     private final MysterriaLobby plugin;
-    private final MiniMessage mm = MiniMessage.miniMessage();
     private BukkitTask task;
     private final List<String> messagePaths = new ArrayList<>();
     private int currentIndex = 0;
@@ -45,8 +45,7 @@ public class AnnouncementManager {
                 String path = messagePaths.get(currentIndex % messagePaths.size());
                 currentIndex++;
                 for (Player player : Bukkit.getOnlinePlayers()) {
-                    String text = plugin.getConfig().getString(path, "");
-                    player.sendMessage(mm.deserialize(text));
+                    ChatKind.INFO.send(player, ChatKind.LOBBY, Text.of(plugin.getConfig(), path));
                 }
             }
         }.runTaskTimer(plugin, intervalTicks, intervalTicks);

@@ -45,6 +45,9 @@ The lobby is English-only: every text key is a plain MiniMessage string (or a li
 language sub-keys. `Text.of(config, "path")` / `Text.list(config, "path")` read one from config.yml or a GUI file
 and turn italics off.
 
+Every chat line goes through `ChatKind.<KIND>.send(player, label, text)`, which puts the icon and the label in front:
+config texts hold neither.
+
 ### File-per-GUI System
 `GuiManager` loads one GUI per `.yml` file from `{dataFolder}/guis/`. Default files are copied from `src/main/resources/guis/` on first run. GUI files are hot-reloaded via `/lobby reload` — no server restart needed.
 

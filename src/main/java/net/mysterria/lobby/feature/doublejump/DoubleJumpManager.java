@@ -1,6 +1,7 @@
 package net.mysterria.lobby.feature.doublejump;
 
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
 import net.mysterria.lobby.util.Text;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
@@ -52,7 +53,7 @@ public class DoubleJumpManager {
         player.setLevel(0);
         player.setExp(1f);
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-            if (player.isOnline()) player.sendMessage(Text.of(plugin.getConfig(), "double_jump.hint"));
+            if (player.isOnline()) ChatKind.INFO.send(player, ChatKind.LOBBY, Text.of(plugin.getConfig(), "double_jump.hint"));
         }, HINT_DELAY_TICKS);
     }
 

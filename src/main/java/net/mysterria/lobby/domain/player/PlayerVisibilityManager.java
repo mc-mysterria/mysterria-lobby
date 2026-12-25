@@ -1,7 +1,7 @@
 package net.mysterria.lobby.domain.player;
 
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
 import net.mysterria.lobby.util.Text;
 import net.mysterria.lobby.util.ItemBuilder;
 import org.bukkit.Material;
@@ -22,7 +22,6 @@ import java.util.UUID;
 public class PlayerVisibilityManager {
     
     private final MysterriaLobby plugin;
-    private final MiniMessage miniMessage = MiniMessage.miniMessage();
     private final NamespacedKey visibilityKey;
     private final Map<UUID, Long> cooldowns = new HashMap<>();
     
@@ -47,9 +46,9 @@ public class PlayerVisibilityManager {
                 FileConfiguration defaultConfig = YamlConfiguration.loadConfiguration(configFile);
                 defaultConfig.set("cooldown", 3);
                 defaultConfig.set("item_slot", 8);
-                defaultConfig.set("messages.players_shown", "<gradient:#4CAF50:#45a049>👥 Players are now <green><bold>VISIBLE</bold></green></gradient>");
-                defaultConfig.set("messages.players_hidden", "<gradient:#f44336:#d32f2f>👻 Players are now <red><bold>HIDDEN</bold></red></gradient>");
-                defaultConfig.set("messages.cooldown", "<red>⏰ Please wait <yellow>{time}</yellow> seconds before using this again!</red>");
+                defaultConfig.set("messages.players_shown", "Other players are <#80FF80>visible</#80FF80> again.");
+                defaultConfig.set("messages.players_hidden", "Other players are now <#FF8080>hidden</#FF8080>.");
+                defaultConfig.set("messages.cooldown", "Wait another <#7EC8E3>{time}</#7EC8E3> seconds before you switch again.");
                 defaultConfig.save(configFile);
             } catch (IOException e) {
                 plugin.getLogger().severe("Failed to create player-visibility.yml: " + e.getMessage());
@@ -80,7 +79,7 @@ public class PlayerVisibilityManager {
         
         String messageKey = visible ? "messages.players_shown" : "messages.players_hidden";
         String message = config.getString(messageKey, "");
-        player.sendMessage(miniMessage.deserialize(message));
+        ChatKind.INFO.send(player, ChatKind.LOBBY, message);
         
         Sound sound = visible ? Sound.ENTITY_EXPERIENCE_ORB_PICKUP : Sound.BLOCK_GLASS_BREAK;
         player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
@@ -91,7 +90,7 @@ public class PlayerVisibilityManager {
             long remainingTime = getRemainingCooldown(player);
             String message = config.getString("messages.cooldown", "")
                     .replace("{time}", String.valueOf(remainingTime));
-            player.sendMessage(miniMessage.deserialize(message));
+            ChatKind.WARNING.send(player, ChatKind.LOBBY, message);
             return false;
         }
         

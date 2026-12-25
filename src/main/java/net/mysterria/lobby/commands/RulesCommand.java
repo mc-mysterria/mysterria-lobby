@@ -4,20 +4,21 @@ import dev.rollczi.litecommands.annotations.command.Command;
 import dev.rollczi.litecommands.annotations.context.Context;
 import dev.rollczi.litecommands.annotations.description.Description;
 import dev.rollczi.litecommands.annotations.execute.Execute;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mysterria.lobby.MysterriaLobby;
+import net.mysterria.lobby.util.ChatKind;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Command(name = "rules")
 public class RulesCommand {
     
     private final MysterriaLobby plugin;
-    private final MiniMessage miniMessage = MiniMessage.miniMessage();
     private YamlConfiguration rulesConfig;
     
     public RulesCommand(MysterriaLobby plugin) {
@@ -36,50 +37,23 @@ public class RulesCommand {
     @Execute
     @Description("Display server rules")
     public void showRules(@Context Player player) {
-        String title = rulesConfig.getString("title", "<red>Server Rules</red>");
-        String subtitle = rulesConfig.getString("subtitle", "");
-        
-        player.sendMessage(Component.empty());
-        player.sendMessage(miniMessage.deserialize(title));
-        if (!subtitle.isEmpty()) {
-            player.sendMessage(miniMessage.deserialize(subtitle));
+        send(player, rulesConfig.getString("title", "Server Rules"));
+        send(player, rulesConfig.getString("subtitle", ""));
+
+        for (Map<?, ?> rule : rulesConfig.getMapList("rules")) {
+            List<Object> parts = new ArrayList<>();
+            if (rule.get("title") != null) parts.add(rule.get("title"));
+            if (rule.get("description") instanceof List<?> description) parts.addAll(description);
+            send(player, parts.stream().map(String::valueOf).collect(Collectors.joining(" ")));
         }
-        player.sendMessage(Component.empty());
-        
-        List<?> rulesList = rulesConfig.getList("rules");
-        if (rulesList != null) {
-            for (Object ruleObj : rulesList) {
-                if (ruleObj instanceof java.util.LinkedHashMap) {
-                    @SuppressWarnings("unchecked")
-                    java.util.LinkedHashMap<String, Object> ruleMap = (java.util.LinkedHashMap<String, Object>) ruleObj;
 
-                    String ruleTitle = (String) ruleMap.get("title");
-                    @SuppressWarnings("unchecked")
-                    List<String> ruleDescription = (List<String>) ruleMap.get("description");
-
-                    if (ruleTitle != null && !ruleTitle.isEmpty()) {
-                        player.sendMessage(miniMessage.deserialize(ruleTitle));
-                    }
-
-                    if (ruleDescription != null) {
-                        for (String line : ruleDescription) {
-                            player.sendMessage(miniMessage.deserialize(line));
-                        }
-                    }
-
-                    player.sendMessage(Component.empty());
-                }
-            }
-        } else {
-            plugin.getLogger().warning("No rules list found in rules.yml");
-        }
-        
-        List<String> footer = rulesConfig.getStringList("footer");
-        for (String line : footer) {
-            player.sendMessage(miniMessage.deserialize(line));
-        }
+        rulesConfig.getStringList("footer").forEach(line -> send(player, line));
     }
-    
+
+    private void send(Player player, String line) {
+        if (!line.isBlank()) ChatKind.INFO.send(player, ChatKind.RULES, line);
+    }
+
     public void reload() {
         loadRulesConfig();
     }
