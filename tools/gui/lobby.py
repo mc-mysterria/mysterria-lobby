@@ -5,6 +5,7 @@ windows: three 3x3 cards on the chest rows, one 9x4 card over the player invento
 the menu is open. Esc closes.
 
 Server Selector: Magic (CoI's Fool sigil) on top as the main mode; BedWars, Duels, Beta below. Server Guide: Rules, Discord, Website; Servers below.
+Packs (/packs, opened by mysterria-transitions): Base and Sharp side by side, the same effect at the detail each one has.
 Pictures are vanilla item textures at 2x and the Fool sigil, plus a 16px bed and speech bubble drawn here in the
 same style -- no generated art. Tooltip styles are CoI's card frame recoloured.
 
@@ -382,6 +383,40 @@ def guide():
     ), (scene('#1c2c48', '#6f8fbf', 'stone_bricks', 29, stars=20), [bed16(), vanilla('iron_sword'), vanilla('experience_bottle'), fool_sigil()], 'SERVERS'))
 
 
+def tall_card(g, rect, scene, picture, text, lines):
+    """A card over a whole column of the window: picture on top, the name in big type and a few words below it."""
+    x, y, w, h = rect
+    g.shade((x + 1, y + h, w - 1, 1), .6)
+    g.rect(rect, LIGHT[O])
+    iw, ih = w - 2, h - 2
+    art = scene(iw, ih)
+    art.alpha_composite(picture, ((iw - picture.width) // 2, 5))
+    lab = label_image(text, 2)
+    art.alpha_composite(lab, ((iw - lab.width) // 2, 74))
+    for i, line in enumerate(lines):
+        font().draw(art, (iw - font().width(line) + 1) // 2, 97 + 10 * i, line, (255, 255, 255, 255), shadow=(30, 24, 36, 255))
+    g.paste(art, x + 1, y + 1)
+    g.rect((x + 1, y + 1, iw, 1), lerp(art.getpixel((iw // 2, 0)), (255, 255, 255, 255), .35))
+    for rx, ry in ((x + 2, y + 2), (x + w - 4, y + 2), (x + 2, y + h - 4), (x + w - 4, y + h - 4)):
+        rivet(g, rx, ry)
+
+
+def packs():
+    g = Gui(rows=ROWS, seed=37)
+    x, y, w, h = full_board(ROWS)
+    g.box((x, y, w, h), LIGHT, 'flat')
+    for rx, ry in ((x + 3, y + 3), (x + w - 5, y + 3), (x + 3, y + h - 5), (x + w - 5, y + h - 5)):
+        rivet(g, rx, ry)
+    circle = Image.open(RESOURCES / 'pack/external_packs/MysterriaSwords/assets/swordsproto/textures/item/fx_circle_violet.png').convert('RGBA')
+    fine = circle.resize((64, 64), Image.BOX)
+    tall_card(g, block(0, 4, 7, ROWS), scene('#1c2c48', '#6f8fbf', 'stone_bricks', 5), x2(fine.resize((32, 32), Image.BOX)), 'BASE',
+              ('Lighter and', 'a bit softer'))
+    tall_card(g, block(5, 4, 7, ROWS), scene('#2a1f45', '#7c62a8', 'amethyst_block', 31, stars=40), fine, 'SHARP',
+              ('Full detail,', 'strong PCs'))
+    plate(g, 'CHOOSE YOUR PACK')
+    return g
+
+
 def x2(im):
     return im.resize((im.width * 2, im.height * 2), Image.NEAREST)
 
@@ -481,6 +516,13 @@ g, b = guide()
 finish(g, 'guide')
 preview_selector(g, LOWER + 22, ['#ECDFAE|Servers', '#C8B273|Magic, BedWars,', '#C8B273|Duels and Beta.', '', '#7EC8E3|Click to choose'],
                  'menu', PREVIEWS / 'guide_servers.png')
+
+g = packs()
+finish(g, 'packs')
+preview_selector(g, 2, ['#9CC0EF|Base', '#8A9BB8|Every effect, a little softer.', '#8A9BB8|Needs much less graphics memory.', '', '#80FF80|You use this one'],
+                 'duels', PREVIEWS / 'packs_base.png')
+preview_selector(g, LOWER + 6, ['#E0D0EC|Sharp', '#A896C4|Every effect in full detail.', '#A896C4|For a good graphics card.', '', '#7EC8E3|Click to use Sharp'],
+                 'magic', PREVIEWS / 'packs_sharp.png')
 
 PREVIEWS.mkdir(parents=True, exist_ok=True)
 sheet = Image.new('RGBA', (4 * 18, 18), (60, 60, 60, 255))
