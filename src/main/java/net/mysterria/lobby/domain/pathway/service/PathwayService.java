@@ -1,7 +1,14 @@
 package net.mysterria.lobby.domain.pathway.service;
 
+import io.papermc.paper.dialog.Dialog;
+import io.papermc.paper.registry.data.dialog.ActionButton;
+import io.papermc.paper.registry.data.dialog.DialogBase;
+import io.papermc.paper.registry.data.dialog.action.DialogAction;
+import io.papermc.paper.registry.data.dialog.body.DialogBody;
+import io.papermc.paper.registry.data.dialog.type.DialogType;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.mysterria.lobby.MysterriaLobby;
 import net.mysterria.lobby.domain.actions.ActionExecutor;
@@ -9,6 +16,7 @@ import net.mysterria.lobby.domain.pathway.model.Pathway;
 import net.mysterria.lobby.util.SkullUtil;
 import net.mysterria.lobby.util.Text;
 import net.mysterria.lobby.util.screen.WorldScreen;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
@@ -57,12 +65,48 @@ public class PathwayService {
     public boolean openPathway(Player player, String id) {
         Pathway pathway = pathways.get(id);
         if (pathway == null) return false;
+        if (bedrock(player)) {
+            List<String> lines = new ArrayList<>(List.of(pathway.getTheme(), ""));
+            for (int n = 9; n >= 0; n--) lines.add("Sequence " + n + ": " + pathway.sequence(n));
+            if (!pathway.getHolder().isEmpty()) lines.addAll(List.of("", "Last epoch: " + pathway.getHolder()));
+            tell(player, pathway.getName() + " Pathway", lines, Map.of("Play", List.of("[SERVER_SELECTOR]")));
+            return true;
+        }
         open(player, screen -> buildPathway(screen, pathway), pathway.getPreviewScale() > 0 ? pathway.getPreviewScale() : previewScale);
         return true;
     }
 
     public void openGuide(Player player) {
+        if (bedrock(player)) {
+            List<String> lines = new ArrayList<>();
+            Map<String, List<String>> buttons = new LinkedHashMap<>();
+            ConfigurationSection rows = guide.getConfigurationSection("rows");
+            for (String id : rows.getKeys(false)) {
+                String label = rows.getString(id + ".label", id);
+                lines.add(label + ": " + String.join(" ", rows.getStringList(id + ".info")).replace("  ", " ") + "\n");
+                List<String> actions = rows.getStringList(id + ".actions");
+                if (!actions.isEmpty()) buttons.put(label, actions);
+            }
+            tell(player, guide.getString("title"), lines, buttons);
+            return;
+        }
         open(player, this::buildGuide, previewScale);
+    }
+
+    private static boolean bedrock(Player player) {
+        return player.getUniqueId().getMostSignificantBits() == 0L || "Geyser".equals(player.getClientBrandName());
+    }
+
+    // The screen holds the player still and is drawn from displays Bedrock does not show; a dialog reaches it as a form.
+    private void tell(Player player, String title, List<String> lines, Map<String, List<String>> buttons) {
+        List<ActionButton> answers = buttons.entrySet().stream().map(button -> ActionButton.builder(Component.text(button.getKey()))
+                .action(DialogAction.customClick((view, audience) -> Bukkit.getScheduler().runTask(plugin,
+                        () -> ActionExecutor.executeActions(player, button.getValue())), ClickCallback.Options.builder().build()))
+                .build()).toList();
+        player.showDialog(Dialog.create(dialog -> dialog.empty()
+                .base(DialogBase.builder(Component.text(title))
+                        .body(List.of(DialogBody.plainMessage(Component.text(String.join("\n", lines))))).build())
+                .type(DialogType.multiAction(answers, ActionButton.builder(Component.text("Close")).build(), 1))));
     }
 
     public void giveHuntKit(Player player) {
